@@ -16,3 +16,4 @@ __pycache__/
 agents/.venv/
 agents/*/.studio/
 agents/*/app/agent/wheels/*.whl
+agents/*/data/
