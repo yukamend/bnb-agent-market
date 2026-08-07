@@ -98,7 +98,9 @@ def main() -> None:
             strat = strategies[w["agent"]]
             net = NETWORKS[w.get("network", "bsc-mainnet")]
             try:
-                emit(tick(strat, connect(net), net, w["subject"], signer))
+                cadence = args.interval * w.get("every", 1)
+                emit(tick(strat, connect(net), net, w["subject"], signer,
+                          cadence_s=cadence))
             except Exception as exc:
                 emit(Action(agent=w["agent"], outcome=getattr(strat, "outcome", "?"),
                             subject=w["subject"], kind="error",

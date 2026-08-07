@@ -50,11 +50,17 @@ function tierFor(agent: AgentProfile, now: number): EvidenceTier {
   return 'none';
 }
 
-/** Most recent realized on-chain fact. Simulated facts never appear here. */
+/**
+ * Newest fact worth showing. On-chain work wins; otherwise the latest probe,
+ * which the card labels as "Watching" so it can never read as track record.
+ * Simulated facts never appear on this surface at all.
+ */
 function evidenceFor(agent: AgentProfile): Fact | null {
-  const onchain = agent.evidence.filter((f) => f.source === 'onchain');
-  if (onchain.length === 0) return null;
-  return onchain.reduce((newest, f) =>
+  const usable = agent.evidence.filter((f) => f.source !== 'simulated');
+  const onchain = usable.filter((f) => f.source === 'onchain');
+  const pool = onchain.length ? onchain : usable;
+  if (pool.length === 0) return null;
+  return pool.reduce((newest, f) =>
     Date.parse(f.asOf) > Date.parse(newest.asOf) ? f : newest,
   );
 }
@@ -90,7 +96,7 @@ export function buildStrip(
           outcome,
           agent: pick,
           tier: target,
-          evidence: target === 'ready' || target === 'none' ? null : evidenceFor(pick),
+          evidence: target === 'none' ? null : evidenceFor(pick),
         };
       }
     }

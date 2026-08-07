@@ -6,7 +6,7 @@
     "dev": "pnpm --filter @bam/web dev",
     "build": "pnpm -r build",
     "typecheck": "pnpm -r typecheck",
-    "indexer": "pnpm --filter @bam/indexer dev",
+    "indexer": "pnpm --filter @bam/indexer exec tsx src/index.ts",
     "testrun": "pnpm --filter @bam/testrun dev"
   },
   "devDependencies": {

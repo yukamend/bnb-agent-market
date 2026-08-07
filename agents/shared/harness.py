@@ -44,14 +44,15 @@ class Strategy(Protocol):
 
 
 def tick(strategy: Strategy, w3: Web3, net: Network, subject: str,
-         signer: Signer) -> Action:
+         signer: Signer, cadence_s: int | None = None) -> Action:
     reading = strategy.observe(w3, net, subject)
     decision = strategy.evaluate(reading)
 
     if not decision.act:
         return Action(agent=strategy.name, outcome=strategy.outcome,
                       subject=subject, kind="heartbeat", plain=reading.plain,
-                      metrics=reading.metrics, note=decision.reason)
+                      metrics=reading.metrics, note=decision.reason,
+                      cadence_s=cadence_s)
 
     seen = time.time()
     emit(Action(agent=strategy.name, outcome=strategy.outcome, subject=subject,

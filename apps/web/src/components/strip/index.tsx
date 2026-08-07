@@ -43,6 +43,11 @@ function Card({ slot }: { slot: FeaturedSlot }) {
 
       {slot.evidence ? (
         <p className="card-did">
+          {/* A probe fact is what the agent is WATCHING, not what it did.
+              Labelling it keeps a heartbeat from reading as track record. */}
+          {slot.evidence.source !== 'onchain' && (
+            <span className="card-tag">Watching</span>
+          )}
           {slot.evidence.plain}
           <span className="card-when">
             {' '}

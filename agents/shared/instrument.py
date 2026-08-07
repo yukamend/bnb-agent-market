@@ -27,6 +27,10 @@ class Action:
     kind: str             # heartbeat | trigger | act | skip | error
     plain: str = ""       # L1 sentence
     metrics: dict[str, Any] = field(default_factory=dict)
+    # How often this agent is scheduled to check in, in seconds. Recorded
+    # rather than inferred: cadence inference cannot know about a schedule
+    # change until after it has already reported a healthy agent as dead.
+    cadence_s: int | None = None
     tx_hash: str | None = None
     gas_used: int | None = None
     latency_ms: int | None = None

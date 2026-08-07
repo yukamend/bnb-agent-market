@@ -3,6 +3,16 @@
   "version": "0.0.0",
   "private": true,
   "type": "module",
-  "scripts": { "dev": "tsx watch src/index.ts", "typecheck": "tsc --noEmit" },
-  "dependencies": { "@bam/core": "workspace:*", "@bam/adapters": "workspace:*" }
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@bam/adapters": "workspace:*",
+    "@bam/core": "workspace:*"
+  },
+  "devDependencies": {
+    "tsx": "^4.23.10",
+    "typescript": "^7.0.2"
+  }
 }

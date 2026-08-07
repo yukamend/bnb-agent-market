@@ -1,0 +1,41 @@
+{
+  "_note": "Marketplace-facing metadata the logs can't carry: what an agent is called, what it costs, what it needs permission to touch. Pricing and permissions are choices, not observations. tokenId stays null until ERC-8004 registration lands on BSC — the indexer must not imply an on-chain identity that doesn't exist.",
+  "agents": {
+    "healthguard": {
+      "name": "HealthGuard",
+      "oneLiner": "Watches your loan and repays before it can be liquidated",
+      "outcome": "protect",
+      "pricePerActionUsd": 0.1,
+      "protocols": ["Venus"],
+      "permissionPlain": "Repay your Venus loan, up to the limit you set",
+      "tokenId": null
+    },
+    "rangekeeper": {
+      "name": "RangeKeeper",
+      "oneLiner": "Moves your liquidity back into range so it keeps earning",
+      "outcome": "liquidity",
+      "pricePerActionUsd": 0.15,
+      "protocols": ["PancakeSwap"],
+      "permissionPlain": "Move your PancakeSwap position, up to the limit you set",
+      "tokenId": null
+    },
+    "gridrunner": {
+      "name": "GridRunner",
+      "oneLiner": "Buys the dips and sells the rips while you sleep",
+      "outcome": "swings",
+      "pricePerActionUsd": 0.05,
+      "protocols": ["PancakeSwap"],
+      "permissionPlain": "Trade on PancakeSwap, up to the limit you set",
+      "tokenId": null
+    },
+    "yieldrouter": {
+      "name": "YieldRouter",
+      "oneLiner": "Finds the best rate for idle assets and moves them there",
+      "outcome": "idle",
+      "pricePerActionUsd": 0.1,
+      "protocols": ["Venus", "Lista"],
+      "permissionPlain": "Supply your idle assets to lending markets, up to the limit you set",
+      "tokenId": null
+    }
+  }
+}

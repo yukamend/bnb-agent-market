@@ -18,12 +18,11 @@
 
 import { FeaturedStrip } from '../components/strip';
 import { ActionRow } from '../components/scan';
-import { MOCK_AGENTS } from '../lib/mock';
+import { getAgents } from '../lib/agents';
 
 export default function Home() {
-  // TODO: replace with the indexer. Server-rendered from cache — must never
-  // depend on a live RPC call to paint.
-  const agents = MOCK_AGENTS;
+  // Snapshot from the indexer. Server-rendered — never a live RPC call to paint.
+  const agents = getAgents();
 
   return (
     <>
