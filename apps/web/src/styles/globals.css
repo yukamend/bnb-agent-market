@@ -1,0 +1,196 @@
+/*
+ * Minimal styling. Branding is deliberately not a priority yet — this exists to
+ * make the structure legible and to hold the accessibility guarantees:
+ *   - never encode meaning in colour alone
+ *   - visible focus everywhere
+ *   - no horizontal scroll at 200% zoom
+ *   - all motion off under prefers-reduced-motion
+ */
+
+:root {
+  --bg: #ffffff;
+  --fg: #14161a;
+  --muted: #5b6470;
+  --line: #e2e6eb;
+  --card: #f7f8fa;
+  --accent: #0b6b3a;
+  --warn: #8a5a00;
+  --radius: 10px;
+  --gap: 1rem;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0d0f12;
+    --fg: #eef1f5;
+    --muted: #98a2b0;
+    --line: #242a32;
+    --card: #161a1f;
+    --accent: #4ade80;
+    --warn: #e0b341;
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font: 16px/1.55 -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  overflow-x: hidden;
+}
+
+main { max-width: 68rem; margin: 0 auto; padding: 0 1rem 4rem; }
+
+h1 { font-size: clamp(1.6rem, 4vw, 2.4rem); line-height: 1.2; margin: 0 0 .5rem; }
+h2 { font-size: clamp(1.1rem, 2.4vw, 1.4rem); margin: 2.5rem 0 .75rem; }
+h3 { font-size: 1rem; margin: 0 0 .25rem; }
+p { margin: 0 0 .5rem; }
+a { color: inherit; }
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+.skip {
+  position: absolute; left: -999px; top: 0; background: var(--fg);
+  color: var(--bg); padding: .6rem 1rem; z-index: 10;
+}
+.skip:focus { left: 0; }
+
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+/* --- chrome --- */
+.site-header {
+  display: flex; flex-wrap: wrap; gap: 1rem; align-items: baseline;
+  justify-content: space-between;
+  max-width: 68rem; margin: 0 auto; padding: 1rem;
+}
+.brand { font-weight: 650; text-decoration: none; }
+.site-header nav { display: flex; flex-wrap: wrap; gap: 1.25rem; font-size: .9rem; }
+.site-footer {
+  max-width: 68rem; margin: 0 auto; padding: 2rem 1rem;
+  border-top: 1px solid var(--line); color: var(--muted); font-size: .85rem;
+}
+
+/* --- B hero --- */
+.hero { padding: 1.5rem 0 1rem; }
+.lede { color: var(--muted); font-size: 1.05rem; margin: 0; }
+
+/* --- C strip --- */
+.strip {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; gap: var(--gap);
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+}
+.card {
+  display: flex; flex-direction: column; gap: .35rem;
+  background: var(--card); border: 1px solid var(--line);
+  border-radius: var(--radius); padding: 1rem;
+}
+.card-outcome {
+  font-size: .75rem; text-transform: uppercase; letter-spacing: .04em;
+  color: var(--muted); margin: 0;
+}
+.card-name { font-size: 1.05rem; }
+.card-does { color: var(--muted); font-size: .9rem; }
+.card-foot {
+  display: flex; flex-wrap: wrap; gap: .5rem 1rem; align-items: center;
+  font-size: .85rem; color: var(--muted); margin-top: auto; padding-top: .5rem;
+}
+.card-empty { justify-content: space-between; }
+.card-none { color: var(--muted); font-size: .9rem; }
+
+/* The fifth slot. Visually subordinate to the four — it is an addendum, not a
+   category — but always present, so third parties have a guaranteed door to
+   visibility even while our own agents win the objective ranking. */
+.new-here {
+  margin-top: var(--gap);
+  border: 1px dashed var(--line);
+  border-radius: var(--radius);
+  padding: .75rem 1rem;
+}
+.new-here-body {
+  display: flex; flex-wrap: wrap; gap: .5rem 1rem; align-items: baseline;
+  font-size: .9rem;
+}
+.new-here .card-does { flex: 1 1 14rem; margin: 0; }
+.new-here .btn { margin-top: 0; }
+
+/* Status: the WORD is the signal, the dot is decoration. Meaning is never
+   carried by colour alone. */
+.status { display: inline-flex; align-items: center; gap: .4rem; }
+.status .dot { width: .5rem; height: .5rem; border-radius: 50%; background: currentColor; }
+.status.is-live { color: var(--accent); }
+.status.is-off { color: var(--warn); }
+
+.fact { font-size: .9rem; margin: .25rem 0; }
+.fact-quiet { color: var(--muted); font-style: italic; }
+.fact-when { color: var(--muted); }
+.tag {
+  display: inline-block; font-size: .7rem; text-transform: uppercase;
+  letter-spacing: .04em; padding: .1rem .35rem; border-radius: 4px;
+  border: 1px solid currentColor; margin-right: .4rem;
+}
+.tag-sim { color: var(--warn); }
+
+.btn {
+  display: inline-block; text-align: center; text-decoration: none;
+  border: 1px solid var(--line); border-radius: 8px;
+  padding: .55rem .9rem; font-size: .9rem; margin-top: .5rem;
+  background: var(--bg);
+}
+.btn-primary { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+.btn-quiet { background: transparent; color: var(--muted); }
+
+/* --- D actions --- */
+.actions { margin-top: 2.5rem; }
+.scan-form { display: flex; flex-wrap: wrap; gap: .5rem; margin: .75rem 0 .5rem; }
+.scan-form input {
+  flex: 1 1 18rem; min-width: 0;
+  padding: .6rem .75rem; font-size: 1rem;
+  border: 1px solid var(--line); border-radius: 8px;
+  background: var(--bg); color: var(--fg);
+}
+.scan-form .btn { margin-top: 0; }
+.actions-alt { color: var(--muted); font-size: .9rem; }
+
+/* --- E rule --- */
+.rule {
+  color: var(--muted); font-size: .8rem; margin-top: 1rem;
+  padding-top: .75rem; border-top: 1px solid var(--line);
+}
+
+/* --- F rails --- */
+.rails {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; gap: var(--gap);
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+}
+.rail a {
+  display: block; height: 100%; text-decoration: none;
+  border: 1px solid var(--line); border-radius: var(--radius); padding: 1rem;
+}
+.rail-why { color: var(--muted); font-size: .9rem; }
+.rail-count { color: var(--muted); font-size: .8rem; margin: 0; }
+
+/* --- G how --- */
+.steps {
+  display: grid; gap: var(--gap); padding-left: 1.1rem;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+}
+.steps p { color: var(--muted); font-size: .9rem; }
+.promise {
+  border-left: 3px solid var(--accent); padding-left: .75rem;
+  color: var(--muted); font-size: .9rem; margin-top: 1rem;
+}
+.builders { margin-top: 2.5rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important; animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important; scroll-behavior: auto !important;
+  }
+}
