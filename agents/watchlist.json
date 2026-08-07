@@ -1,0 +1,9 @@
+{
+  "_note": "Subjects are public mainnet addresses found via protocol event logs. Watching them is read-only and produces genuine liveness heartbeats. It does NOT constitute the agent's own track record — evidence shown on an agent's page must come from actions the agent took on positions it was hired for. Replace these with our own positions once capital is deployed.",
+  "watch": [
+    {"agent": "healthguard", "subject": "0xAc1b80e06f970879BfB8f2b92B59442593f332b6", "network": "bsc-mainnet", "label": "live Venus borrower"},
+    {"agent": "rangekeeper", "subject": "0x1131350ea3FdD65F55b71C988271734a566b82B0", "network": "bsc-mainnet", "label": "live PCS v3 LP"},
+    {"agent": "gridrunner",  "subject": "0x36696169C63e42cd08ce11f5deeBbCeBae652050", "network": "bsc-mainnet", "label": "WBNB/USDT 0.05% pool"},
+    {"agent": "yieldrouter", "subject": "0x0244ab468b82b6eFcc041b65F020D5d74E2c8013", "network": "bsc-mainnet", "label": "wallet with balances"}
+  ]
+}
