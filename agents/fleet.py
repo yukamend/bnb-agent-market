@@ -69,7 +69,10 @@ def main() -> None:
     ap = argparse.ArgumentParser(prog="fleet")
     ap.add_argument("--once", action="store_true")
     ap.add_argument("--only")
-    ap.add_argument("--interval", type=int, default=180)
+    # 15 min. Liveness does not need finer resolution — the featured strip only
+    # cares whether an agent acted recently — and RPC quota is the real
+    # constraint on a free tier.
+    ap.add_argument("--interval", type=int, default=900)
     ap.add_argument("--stagger", type=int, default=10)
     args = ap.parse_args()
 
@@ -82,9 +85,16 @@ def main() -> None:
             strategies[w["agent"]] = builders[w["agent"]]()
 
     signer = ObserveSigner()
+    sweep = 0
 
     while True:
         for w in entries:
+            # `every` lets an agent skip sweeps. Lending rates move on the scale
+            # of hours, so re-reading 30 Venus markets every 15 minutes spends
+            # most of the RPC budget on data that has not changed.
+            if sweep % w.get("every", 1) != 0:
+                continue
+
             strat = strategies[w["agent"]]
             net = NETWORKS[w.get("network", "bsc-mainnet")]
             try:
@@ -94,8 +104,10 @@ def main() -> None:
                             subject=w["subject"], kind="error",
                             note=f"{type(exc).__name__}: {exc}"))
             time.sleep(args.stagger)
+
         if args.once:
             return
+        sweep += 1
         time.sleep(args.interval)
 
 

@@ -11,7 +11,7 @@ User=bam
 WorkingDirectory=/opt/bam/agents
 Environment=AGENT_LOG_DIR=/var/lib/bam/data
 EnvironmentFile=/etc/bam/fleet.env
-ExecStart=/opt/bam/agents/.venv/bin/python fleet.py --interval 180
+ExecStart=/opt/bam/agents/.venv/bin/python fleet.py --interval 900
 Restart=always
 RestartSec=10
 # A dead agent ranks last on the marketplace, so uptime is a product feature,
