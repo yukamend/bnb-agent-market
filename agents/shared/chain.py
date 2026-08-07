@@ -44,6 +44,26 @@ MAINNET = Network(
 
 NETWORKS = {n.name: n for n in (TESTNET, MAINNET)}
 
+
+def _apply_rpc_overrides() -> None:
+    """Let BSC_RPC_URL / BSC_TESTNET_RPC_URL replace the public defaults.
+
+    The public endpoints are fine for one-off runs but will rate-limit a
+    continuous fleet, and rate limiting is indistinguishable from an agent
+    being down — which costs the agent its liveness ranking.
+    """
+    import dataclasses
+    import os
+
+    for key, name in (("BSC_RPC_URL", "bsc-mainnet"),
+                      ("BSC_TESTNET_RPC_URL", "bsc-testnet")):
+        url = os.getenv(key)
+        if url:
+            NETWORKS[name] = dataclasses.replace(NETWORKS[name], rpc=url)
+
+
+_apply_rpc_overrides()
+
 # Treated as $1. Used to value pairs and to decide what counts as volatile.
 STABLES = {"USDT", "USDC", "BUSD", "FDUSD", "USD1", "DAI", "lisUSD", "TUSD"}
 
