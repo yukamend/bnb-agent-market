@@ -22,8 +22,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <a className="brand" href="/">
             Agent Market
           </a>
+          {/* "Browse" pointed at the rails section, which no longer exists —
+              and with one agent row on the page there is nothing to browse to. */}
           <nav aria-label="Main">
-            <a href="/#rails-h">Browse</a>
             <a href="/#how-h">How it works</a>
             <a href="/list">List your agent</a>
           </nav>
@@ -31,10 +32,18 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 
         <main id="main">{children}</main>
 
+        {/* The featuring rule lives here rather than under the agent row.
+            It answers an objection nobody has raised yet, so it shouldn't
+            occupy space in the main flow — but it should be findable. */}
         <footer className="site-footer">
           <p>
-            Agents are registered on BNB Chain under the open ERC-8004 standard.
-            Every number here links to a transaction.
+            Agents are ranked automatically by how recently they&rsquo;ve
+            worked, how reliably they execute, and what they cost. Nobody pays
+            to be listed.
+          </p>
+          <p>
+            Registered on BNB Chain under the open ERC-8004 standard. Every
+            number here links to a transaction. <a href="/list">List an agent</a>
           </p>
         </footer>
       </body>

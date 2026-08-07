@@ -1,57 +1,71 @@
 /**
- * Block C — the live strip. The hero.
+ * The four agents.
  *
- * Five slots: four one-per-outcome in fixed order, plus "New here" reserved for
- * self-listed agents. Proof before ask — this precedes the CTA because it earns
- * the click.
+ * One per outcome, fixed order — this is what renders "all four categories
+ * surfaced with equal depth" structurally rather than by discipline. It is
+ * also the only agent browse on the page: with this much supply, a
+ * featured-one-per-category row IS the category listing, and having a separate
+ * rails section as well was saying the same thing twice.
+ *
+ * Card carries five things and no more:
+ *   outcome · name · what it just did · price · one action
+ *
+ * The outcome label already says what the agent does, so a separate
+ * description was the same sentence twice. Status is shown ONLY when it is not
+ * the happy path — a card reading "8 min ago" is self-evidently alive.
  */
 
 import { outcomeDef, type AgentProfile } from '@bam/core';
-import { buildStrip, newHere, type FeaturedSlot } from '../../lib/featured';
-import { FactLine, Money, Status } from '../primitives';
+import { buildStrip, type FeaturedSlot } from '../../lib/featured';
+import { Money, RelativeTime } from '../primitives';
 
 function Card({ slot }: { slot: FeaturedSlot }) {
   const def = outcomeDef(slot.outcome);
 
-  // Slot with no agent at all. Still renders — becomes an invitation.
   if (!slot.agent) {
     return (
       <li className="card card-empty">
         <p className="card-outcome">{def.label}</p>
-        <p className="card-none">No agent here yet.</p>
-        <a className="btn btn-quiet" href="/list">
-          List yours
+        <a className="card-none" href="/list">
+          No agent yet — list yours
         </a>
       </li>
     );
   }
 
   const a = slot.agent;
+  const stale = !a.readiness.live;
+
   return (
     <li className="card">
       <p className="card-outcome">{def.label}</p>
-      <h3 className="card-name">{a.explanation.oneLiner ? a.declared.name : a.declared.name}</h3>
-      <p className="card-does">{a.explanation.oneLiner}</p>
+      <h3 className="card-name">{a.declared.name}</h3>
 
       {slot.evidence ? (
-        <FactLine fact={slot.evidence} />
+        <p className="card-did">
+          {slot.evidence.plain}
+          <span className="card-when">
+            {' '}
+            <RelativeTime iso={slot.evidence.asOf} />
+          </span>
+        </p>
       ) : (
-        <p className="fact fact-quiet">
-          {slot.tier === 'ready'
-            ? 'Ready — nothing needed right now'
-            : 'Listed, not yet active'}
+        <p className="card-did card-quiet">
+          {slot.tier === 'ready' ? 'Ready — nothing needed yet' : 'Not yet active'}
         </p>
       )}
 
-      <div className="card-foot">
-        <Status live={a.readiness.live} />
-        <span className="card-price">
-          from <Money usd={a.pricing.unitPriceUsd} /> per action
-        </span>
-      </div>
+      {/* Exception only. Never a badge for the normal case. */}
+      {stale && (
+        <p className="card-warn">
+          <span aria-hidden="true">▲</span> Not responding
+        </p>
+      )}
 
-      {/* Points at the test run, not at hire. Lower commitment, accurate,
-          and it routes into the flow that actually converts. */}
+      <p className="card-price">
+        <Money usd={a.pricing.unitPriceUsd} /> per action
+      </p>
+
       <a className="btn" href={`/a/${a.identity.id}`}>
         See what it would do
       </a>
@@ -61,41 +75,17 @@ function Card({ slot }: { slot: FeaturedSlot }) {
 
 export function FeaturedStrip({ agents }: { agents: AgentProfile[] }) {
   const slots = buildStrip(agents);
-  const fresh = newHere(agents);
 
   return (
-    <section aria-labelledby="strip-h">
-      <h2 id="strip-h" className="sr-only">
-        Agents working right now
+    <section aria-labelledby="agents-h">
+      <h2 id="agents-h" className="section-h">
+        Working right now
       </h2>
-
-      {/* polite, never assertive — an agent action must not interrupt a screen
-          reader mid-sentence */}
       <ul className="strip" aria-live="polite">
         {slots.map((s) => (
           <Card key={s.outcome} slot={s} />
         ))}
       </ul>
-
-      {/* Deliberately outside the four-across grid. The four are the
-          equal-depth guarantee and should read as one unit; this is an
-          addendum, not a fifth category. */}
-      {fresh && (
-        <div className="new-here">
-          <p className="card-outcome">New here</p>
-          <div className="new-here-body">
-            <h3 className="card-name">{fresh.declared.name}</h3>
-            <p className="card-does">{fresh.explanation.oneLiner}</p>
-            <Status live={fresh.readiness.live} />
-            <span className="card-price">
-              from <Money usd={fresh.pricing.unitPriceUsd} /> per action
-            </span>
-            <a className="btn btn-quiet" href={`/a/${fresh.identity.id}`}>
-              See what it would do
-            </a>
-          </div>
-        </div>
-      )}
     </section>
   );
 }
