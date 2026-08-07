@@ -1,2 +1,0 @@
-// scan endpoint
-export {};

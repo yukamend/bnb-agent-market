@@ -1,58 +1,64 @@
 # Home page
 
-## Must do in 10 seconds
-Retail: understand what this is, see it's real, find their own problem without
-typing. Judge: see four categories alive with real-time on-chain evidence, and
-reach an end-to-end journey without connecting a wallet. Same blocks, no
-separate demo mode.
+## Its one job
+Get someone to a test run.
+
+The product's claim is that you cannot judge an agent by track record, because
+nobody has one. So you watch one work on your own position instead. Everything
+that doesn't move a visitor toward that is clutter.
 
 ## Blocks
-`A header · B headline · C live strip · D action row · E selection rule ·
-F four symptom rails · G how it works · H builders`
+```
+1 what this is        headline + the leash promise
+2 what it looks like  the four agents, working — proof AND explanation
+3 what you do         one input (address / demo)
+4 how it works        three steps
+```
+Proof precedes the ask: the agent row earns the click.
 
-**Hard constraint:** B+C+D above the fold at 1280×800 and on a 390pt phone.
+## The agent row
+Four cards, one per outcome, fixed order. **This is the only agent browse on the
+page** — at this supply level a featured-one-per-category row *is* the category
+listing, and a separate rails section said the same thing twice.
 
-## C — live strip (the featured banner)
-Five slots: **four one-per-outcome in fixed order**, plus **"New here"** reserved
-for self-listed agents. The fixed four render "equal depth" as a component.
+It also renders "all four categories surfaced with equal depth" structurally, so
+a judge sees the criterion satisfied before clicking anything.
 
-Card: outcome label · agent name · ≤12-word one-liner · **live evidence line**
-("Repaid a Venus loan before liquidation · 8 min ago") · proof link · status dot
-**+ the word** · price · CTA **"See what it would do"** (points at the test run,
-not at hire).
+Card carries five things and no more:
+`outcome · name · what it just did · price · one action`
 
-**Fallback ladder — never render an empty slot:**
-recent action <24h → any action, aged → "Ready — nothing needed right now" +
-test-run CTA → next-ranked agent → agent card with no evidence line.
+- No description line — the outcome label already says what the agent does.
+- **Status appears only when it is NOT the happy path.** A card reading "8 min
+  ago" is self-evidently alive; an "Active" badge on every healthy card is noise
+  that makes the broken case harder to spot. When shown, it is a word plus an
+  icon, never colour alone.
+- CTA is "See what it would do" — points at the test run, not at hire.
 
-Ranked hourly on recency of work, reliability, cost. **Rotate deterministically**
-among qualifying agents so the strip visibly changes during a judging session.
+### Fallback ladder (`lib/featured.ts`)
+Never renders an empty slot; the four-across structure survives a quiet day:
+`recent <24h → any action, aged → "Ready — nothing needed yet" → next-ranked
+agent → "No agent yet, list yours"`. Deterministic hourly rotation among agents
+of equal standing.
 
-**Self-dealing risk:** with thin supply the rule will keep selecting our own four.
-The "New here" slot is the mitigation.
+## Cut, and why
+| Cut | Reason |
+|---|---|
+| Symptom rails | Duplicated the agent row |
+| "New here" fifth slot | Mitigation for a problem we don't have — zero third-party agents |
+| Featuring-rule paragraph | Answers an unraised objection; moved to footer |
+| Card descriptions | Same sentence as the outcome label |
+| "Active" badge | Redundant with a fresh timestamp |
 
-## E — selection rule, stated on the page
-> Featured agents are chosen automatically every hour by how recently they've
-> worked, how reliably they execute, and what they cost. Nobody pays to be here.
+Bring the rails and the fifth slot back when supply justifies them — roughly
+once a category holds more agents than one row can show, or once third parties
+list.
 
-## D — action row
-Check my wallet · Paste an address · **Try a demo wallet**. Descending
-commitment. The demo wallet is the highest-value item on this page for judging.
+## Constraints that still hold
+Browsing needs no wallet; connect appears only at hire · the demo wallet is the
+highest-value element for judging · server-rendered from cache, never a live RPC
+call to paint · `aria-live="polite"` · real `<time datetime>` · no horizontal
+scroll at 375px or 200% zoom · motion off under `prefers-reduced-motion`.
 
-Scan states: findings · **nothing urgent → pivot to opportunity tier, never a
-dead end** · no positions → demo · invalid → inline · slow → progressive per
-protocol.
-
-## F — rails
-Complaints, not categories. Identical structure and visual weight across all
-four; asymmetry here is exactly what Agent Diversity is looking for.
-
-## Cross-cutting
-SSE coalesced to ≥10s (a twitching feed reads as unstable) · server-rendered
-from cache, LCP <1.5s · mobile: strip snap-scrolls, rails 2×2 · `aria-live
-polite` · real `<time datetime>` · full keyboard path to hire · freeze motion
-under `prefers-reduced-motion` · 200% zoom without horizontal scroll.
-
-## Open
-Per-outcome evidence sentence templates (a rebalance reads nothing like a
-liquidation defence). Multi-wallet scan — one at a time for now.
+## Not built yet
+The agent page (`/a/[agent]`), the scan endpoint, and hire. The header links to
+`/list` and `/#how-h` only — every other route is still a stub.

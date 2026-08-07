@@ -113,28 +113,6 @@ a { color: inherit; }
 }
 .card-none { color: var(--muted); font-size: .9rem; }
 
-/* The fifth slot. Visually subordinate to the four — it is an addendum, not a
-   category — but always present, so third parties have a guaranteed door to
-   visibility even while our own agents win the objective ranking. */
-
-
-/* Status: the WORD is the signal, the dot is decoration. Meaning is never
-   carried by colour alone. */
-.status { display: inline-flex; align-items: center; gap: .4rem; }
-.status .dot { width: .5rem; height: .5rem; border-radius: 50%; background: currentColor; }
-.status.is-live { color: var(--accent); }
-.status.is-off { color: var(--warn); }
-
-.fact { font-size: .9rem; margin: .25rem 0; }
-.fact-quiet { color: var(--muted); font-style: italic; }
-.fact-when { color: var(--muted); }
-.tag {
-  display: inline-block; font-size: .7rem; text-transform: uppercase;
-  letter-spacing: .04em; padding: .1rem .35rem; border-radius: 4px;
-  border: 1px solid currentColor; margin-right: .4rem;
-}
-.tag-sim { color: var(--warn); }
-
 .btn {
   display: inline-block; text-align: center; text-decoration: none;
   border: 1px solid var(--line); border-radius: 8px;
@@ -142,7 +120,6 @@ a { color: inherit; }
   background: var(--bg);
 }
 .btn-primary { background: var(--fg); color: var(--bg); border-color: var(--fg); }
-.btn-quiet { background: transparent; color: var(--muted); }
 
 /* --- D actions --- */
 .actions { margin-top: 2.5rem; }
@@ -162,11 +139,6 @@ a { color: inherit; }
   grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
 }
 .steps p { color: var(--muted); font-size: .9rem; }
-.promise {
-  border-left: 3px solid var(--accent); padding-left: .75rem;
-  color: var(--muted); font-size: .9rem; margin-top: 1rem;
-}
-.builders { margin-top: 2.5rem; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {

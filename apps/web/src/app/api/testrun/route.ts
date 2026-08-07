@@ -1,2 +1,0 @@
-// testrun endpoint
-export {};

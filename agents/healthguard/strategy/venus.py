@@ -12,7 +12,7 @@ from dataclasses import dataclass
 
 from web3 import Web3
 
-from .config import STABLES, Network
+from shared.chain import STABLES
 
 # Minimal ABI fragments. Full ABIs are noise; these are the calls we make.
 COMPTROLLER_ABI = [
@@ -131,11 +131,11 @@ def _asset_name(vsymbol: str) -> str:
     return vsymbol[1:] if vsymbol.startswith("v") else vsymbol
 
 
-def read_position(w3: Web3, net: Network, account: str) -> Position:
+def read_position(w3: Web3, unitroller: str, account: str) -> Position:
     """Read every market the account has entered and value it via Venus' oracle."""
     account = Web3.to_checksum_address(account)
     comptroller = w3.eth.contract(
-        address=Web3.to_checksum_address(net.unitroller), abi=COMPTROLLER_ABI
+        address=Web3.to_checksum_address(unitroller), abi=COMPTROLLER_ABI
     )
     oracle = w3.eth.contract(
         address=comptroller.functions.oracle().call(), abi=ORACLE_ABI

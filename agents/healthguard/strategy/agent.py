@@ -14,7 +14,6 @@ from shared.harness import Decision, Reading
 from .config import DEFAULT_POLICY
 from .loop import evaluate as evaluate_position
 from .venus import describe, read_position
-from .config import TESTNET as _HG_TESTNET, MAINNET as _HG_MAINNET
 
 
 class HealthGuard:
@@ -22,10 +21,7 @@ class HealthGuard:
     outcome = "protect"
 
     def observe(self, w3: Web3, net: Network, subject: str) -> Reading:
-        # venus.read_position takes healthguard's own Network shape (it only
-        # reads .unitroller), so map across rather than duplicate the reader.
-        hg_net = _HG_MAINNET if net.chain_id == 56 else _HG_TESTNET
-        pos = read_position(w3, hg_net, subject)
+        pos = read_position(w3, net.venus_unitroller, subject)
         self._last = pos
         return Reading(
             plain=describe(pos),

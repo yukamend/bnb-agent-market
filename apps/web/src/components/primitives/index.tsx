@@ -1,10 +1,10 @@
 /**
  * Primitives.
  *
- * Hard rules enforced here so no surface can break them:
- *  - status is a dot AND a word, never colour alone
- *  - every relative time carries a real <time datetime>
- *  - nothing renders that isn't a Fact
+ * Only what is actually rendered. `Status` and `FactLine` lived here unused —
+ * dead code that "encodes a principle" is still dead code, and the principles
+ * (dot AND word, simulated facts self-label) are recorded in docs. Write them
+ * again when a surface needs them, informed by that surface.
  */
 
 import type { Fact } from '@bam/core';
@@ -26,37 +26,5 @@ export function Money({ usd }: { usd: number }) {
   return <span>{s}</span>;
 }
 
-export function Status({ live, note }: { live: boolean; note?: string }) {
-  // The word is the signal; the dot is decoration. Never invert this.
-  return (
-    <span className={`status ${live ? 'is-live' : 'is-off'}`}>
-      <span className="dot" aria-hidden="true" />
-      {note ?? (live ? 'Active' : 'Not responding')}
-    </span>
-  );
-}
-
-/**
- * The only way a value reaches the screen. Carries its own plain rendering and
- * its own proof, and labels itself when it isn't realized on-chain evidence.
- */
-export function FactLine({ fact }: { fact: Fact }) {
-  const simulated = fact.source === 'simulated';
-  return (
-    <p className="fact">
-      {simulated && <span className="tag tag-sim">Simulated</span>}
-      <span className="fact-plain">{fact.plain}</span>{' '}
-      <span className="fact-when">
-        · <RelativeTime iso={fact.asOf} />
-      </span>
-      {fact.proof?.length ? (
-        <>
-          {' · '}
-          <a className="fact-proof" href="#">
-            {fact.proof[0]?.label ?? 'Proof'}
-          </a>
-        </>
-      ) : null}
-    </p>
-  );
-}
+/** Re-exported for the agent page, which lands next. */
+export type { Fact };

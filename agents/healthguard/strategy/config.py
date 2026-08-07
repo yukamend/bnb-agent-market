@@ -1,44 +1,15 @@
-"""Network config and thresholds.
+"""HealthGuard policy.
 
-Addresses taken from Venus's own deployment manifest
-(VenusProtocol/venus-protocol deployments/<net>_addresses.json), not from
-docs pages — the manifest is what the protocol actually ships.
+Networks, addresses and the stablecoin list live in shared/chain.py. They used
+to be duplicated here, which is worse than untidy: STABLES decides which
+collateral counts as volatile, and volatile collateral is the denominator of
+drop_to_liquidation. Two copies drifting apart would silently produce a wrong
+"liquidated if X drops N%" — the one number this agent exists to get right.
 """
 
 from __future__ import annotations
 
 from dataclasses import dataclass
-
-
-@dataclass(frozen=True)
-class Network:
-    name: str
-    chain_id: int
-    rpc: str
-    unitroller: str  # Comptroller proxy
-    lens: str | None
-    explorer: str
-
-
-TESTNET = Network(
-    name="bsc-testnet",
-    chain_id=97,
-    rpc="https://bsc-testnet-rpc.publicnode.com",
-    unitroller="0x94d1820b2D1c7c7452A163983Dc888CEC546b77D",
-    lens="0x17A6222fB8b4b6D852cA54f5bc376a6A2c6224Bd",
-    explorer="https://testnet.bscscan.com",
-)
-
-MAINNET = Network(
-    name="bsc-mainnet",
-    chain_id=56,
-    rpc="https://bsc-rpc.publicnode.com",
-    unitroller="0xfD36E2c2a6789Db23113685031d7F16329158384",
-    lens="0xe797804c5d4410777c70EF8769c4eB9C39BEF662",
-    explorer="https://bscscan.com",
-)
-
-NETWORKS = {"bsc-testnet": TESTNET, "bsc-mainnet": MAINNET}
 
 
 @dataclass(frozen=True)
@@ -57,8 +28,3 @@ class Policy:
 
 
 DEFAULT_POLICY = Policy()
-
-# Symbols treated as non-volatile when computing how far the collateral can
-# fall before liquidation. A stable-only collateral basket cannot be liquidated
-# by a price move at all — only by interest accrual.
-STABLES = {"USDT", "USDC", "BUSD", "FDUSD", "USD1", "DAI", "lisUSD", "TUSD"}
