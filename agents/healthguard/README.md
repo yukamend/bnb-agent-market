@@ -12,3 +12,6 @@ retroactively, and the test run needs a live agent to exercise.
 Emit per-action structured logs from day one. Some metrics (missed grid
 crossings, spread capture) cannot be reconstructed later without replaying
 price history.
+
+Scaffolded with `bag init --network bsc-testnet --wallet-kind evm-local`.
+See ../STRATEGY.md for why the DeFi execution layer is ours, not the Studio's.

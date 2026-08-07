@@ -2,13 +2,7 @@
 
 **Outcome:** `swings` — Grid trading on PancakeSwap
 
-Deployed via BNB Agent Studio (`pip install bnbagent-studio`) with an
-ERC-8004 identity and ERC-8183 task interface, running on BSC mainnet.
+Scaffolded with `bag init --network bsc-testnet --wallet-kind evm-local`.
 
-Deploy early and leave running: a track record cannot be created
-retroactively, and the test run needs a live agent to exercise.
-
-## Instrumentation
-Emit per-action structured logs from day one. Some metrics (missed grid
-crossings, spread capture) cannot be reconstructed later without replaying
-price history.
+The Studio scaffold provides ERC-8004 identity, the ERC-8183 commerce flow and
+deployment. It does **not** provide DeFi execution — see ../STRATEGY.md.

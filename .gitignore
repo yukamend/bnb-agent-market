@@ -11,3 +11,8 @@ __pycache__/
 .DS_Store
 /data
 /forks
+
+# agent scaffolds — keystores and local env must never be committed
+agents/.venv/
+agents/*/.studio/
+agents/*/app/agent/wheels/*.whl
