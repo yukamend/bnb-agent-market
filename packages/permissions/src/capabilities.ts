@@ -6,14 +6,14 @@
  * factory() on the position manager and confirming it returned the factory we
  * expected.
  *
- * ENCODING CAVEAT — verify before any mainnet grant:
- * Altana's CallPermission takes `signature: string`, mirroring Porto's schema,
- * and the built SDK passes it through to the relay without transforming it.
- * So whether it wants "repayBorrow(uint256)" or "0x0e752702" is not knowable
- * from the source. We carry BOTH; toCallPermissions() picks one, and that
- * choice needs confirming with a real grant (or at Altana office hours)
- * before it guards real money. Getting it wrong could mean a permission that
- * silently matches nothing — or everything.
+ * ENCODING — resolved from the Altana session docs:
+ * CallPermission takes HUMAN-READABLE signatures ("repayBorrow(uint256)"),
+ * not 4-byte selectors. We keep the selector on AllowedCall for display and
+ * proof, but session.ts sends the human form.
+ *
+ * And a call permission carrying `signature` without `to` permits that
+ * function on EVERY contract on the chain, so `to` is mandatory here —
+ * toCallPermissions() refuses to emit one without it.
  */
 
 import { toFunctionSelector } from 'viem';
