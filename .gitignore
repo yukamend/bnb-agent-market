@@ -22,3 +22,4 @@ agents/*/data/
 # cards and the home page snapshot must be in the repo or they 404 in prod.
 # Consequence: the snapshot is only as fresh as the last `pnpm indexer` + push.
 # Proper fix is serving it from storage the fleet can write to; not yet needed.
+.vercel
