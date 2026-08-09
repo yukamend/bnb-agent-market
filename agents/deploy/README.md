@@ -4,11 +4,11 @@ Plain VPS. The strategy loops are ordinary Python — AgentCore only buys the LL
 runtime, and the triggers are deterministic, so there is nothing to gain from it
 here.
 
+Paste `cloud-init.yaml` into Hetzner's Cloud config box at creation — it does
+the user, directories, packages and SSH hardening before you ever log in. Then:
+
 ```bash
 # on the box
-sudo useradd -r -s /bin/false bam
-sudo mkdir -p /opt/bam /var/lib/bam/data /var/log/bam
-sudo chown -R bam /var/lib/bam /var/log/bam
 
 rsync -a --exclude .venv --exclude data ./agents/ root@BOX:/opt/bam/agents/
 ssh root@BOX 'cd /opt/bam/agents && python3 -m venv .venv && .venv/bin/pip install -q web3'

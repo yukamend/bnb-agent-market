@@ -1,0 +1,42 @@
+#cloud-config
+# Paste into Hetzner's "Cloud config" box at server creation.
+#
+# Does only what does not depend on our repo — user, directories, packages,
+# hardening. The code arrives later by rsync, because it does not exist at boot.
+#
+# Ownership is deliberate: root owns the code, bam owns the data. The service
+# runs as bam, so it can write logs but cannot modify its own code.
+
+timezone: UTC   # the hackathon deadline is UTC+0; logs in UTC need no conversion
+
+package_update: true
+package_upgrade: true
+packages:
+  - python3-venv
+  - python3-pip
+  - rsync
+  - unattended-upgrades
+
+users:
+  # Matches User=bam in fleet.service. System user, no shell, no password.
+  - name: bam
+    system: true
+    shell: /usr/sbin/nologin
+    lock_passwd: true
+
+write_files:
+  - path: /etc/ssh/sshd_config.d/99-bam.conf
+    permissions: '0644'
+    content: |
+      PasswordAuthentication no
+      PermitRootLogin prohibit-password
+      KbdInteractiveAuthentication no
+
+runcmd:
+  - mkdir -p /opt/bam /var/lib/bam/data /var/log/bam /etc/bam
+  - chown -R bam:bam /var/lib/bam /var/log/bam
+  # Holds the Alchemy key. Root-only.
+  - chmod 700 /etc/bam
+  - systemctl restart ssh
+  # A box running unattended for a month should patch itself.
+  - systemctl enable --now unattended-upgrades
