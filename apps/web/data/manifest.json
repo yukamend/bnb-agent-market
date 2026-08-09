@@ -1,41 +1,51 @@
 {
-  "_note": "Marketplace-facing metadata the logs can't carry: what an agent is called, what it costs, what it needs permission to touch. Pricing and permissions are choices, not observations. tokenId stays null until ERC-8004 registration lands on BSC — the indexer must not imply an on-chain identity that doesn't exist.",
+  "_note": "Marketplace-facing metadata the logs can't carry: what an agent is called, what it costs, what it needs permission to touch. Pricing and permissions are choices, not observations. tokenId stays null until ERC-8004 registration lands on BSC \u2014 the indexer must not imply an on-chain identity that doesn't exist.",
   "agents": {
     "healthguard": {
       "name": "HealthGuard",
       "oneLiner": "Watches your loan and repays before it can be liquidated",
       "outcome": "protect",
       "pricePerActionUsd": 0.1,
-      "protocols": ["Venus"],
+      "protocols": [
+        "Venus"
+      ],
       "permissionPlain": "Repay your Venus loan, up to the limit you set",
-      "tokenId": null
+      "tokenId": "259573"
     },
     "rangekeeper": {
       "name": "RangeKeeper",
       "oneLiner": "Moves your liquidity back into range so it keeps earning",
       "outcome": "liquidity",
       "pricePerActionUsd": 0.15,
-      "protocols": ["PancakeSwap"],
+      "protocols": [
+        "PancakeSwap"
+      ],
       "permissionPlain": "Move your PancakeSwap position, up to the limit you set",
-      "tokenId": null
+      "tokenId": "259574"
     },
     "gridrunner": {
       "name": "GridRunner",
       "oneLiner": "Buys the dips and sells the rips while you sleep",
       "outcome": "swings",
       "pricePerActionUsd": 0.05,
-      "protocols": ["PancakeSwap"],
+      "protocols": [
+        "PancakeSwap"
+      ],
       "permissionPlain": "Trade on PancakeSwap, up to the limit you set",
-      "tokenId": null
+      "tokenId": "259575"
     },
     "yieldrouter": {
       "name": "YieldRouter",
       "oneLiner": "Finds the best rate for idle assets and moves them there",
       "outcome": "idle",
       "pricePerActionUsd": 0.1,
-      "protocols": ["Venus", "Lista"],
+      "protocols": [
+        "Venus",
+        "Lista"
+      ],
       "permissionPlain": "Supply your idle assets to lending markets, up to the limit you set",
-      "tokenId": null
+      "tokenId": "259576"
     }
-  }
+  },
+  "_mainnet_note": "NAMES WILL CHANGE BEFORE MAINNET REGISTRATION. Testnet names are a rehearsal. The registration file (name, description, services) is base64-encoded into a data: URI stored ON-CHAIN, not a link to a hosted file \u2014 so renaming after registration costs a setAgentURI tx rather than a file edit. Cheap on BSC, but decide the mainnet names before registering there. The agent card served from Vercel is separate and freely editable; the agent ID, once minted, is permanent."
 }

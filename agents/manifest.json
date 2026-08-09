@@ -10,7 +10,7 @@
         "Venus"
       ],
       "permissionPlain": "Repay your Venus loan, up to the limit you set",
-      "tokenId": null
+      "tokenId": "259573"
     },
     "rangekeeper": {
       "name": "RangeKeeper",
@@ -21,7 +21,7 @@
         "PancakeSwap"
       ],
       "permissionPlain": "Move your PancakeSwap position, up to the limit you set",
-      "tokenId": null
+      "tokenId": "259574"
     },
     "gridrunner": {
       "name": "GridRunner",
@@ -32,7 +32,7 @@
         "PancakeSwap"
       ],
       "permissionPlain": "Trade on PancakeSwap, up to the limit you set",
-      "tokenId": null
+      "tokenId": "259575"
     },
     "yieldrouter": {
       "name": "YieldRouter",
@@ -44,7 +44,7 @@
         "Lista"
       ],
       "permissionPlain": "Supply your idle assets to lending markets, up to the limit you set",
-      "tokenId": null
+      "tokenId": "259576"
     }
   },
   "_mainnet_note": "NAMES WILL CHANGE BEFORE MAINNET REGISTRATION. Testnet names are a rehearsal. The registration file (name, description, services) is base64-encoded into a data: URI stored ON-CHAIN, not a link to a hosted file \u2014 so renaming after registration costs a setAgentURI tx rather than a file edit. Cheap on BSC, but decide the mainnet names before registering there. The agent card served from Vercel is separate and freely editable; the agent ID, once minted, is permanent."
