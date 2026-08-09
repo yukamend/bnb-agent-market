@@ -75,8 +75,11 @@ const RECENT_GAPS = 3;
  * an agent.
  */
 function expectedGapMs(actions: LoggedAction[]): number {
-  // Prefer what the agent recorded about its own schedule.
-  const declared = actions.at(-1)?.cadence_s;
+  // Prefer what the agent recorded about its own schedule. Scan backwards
+  // rather than reading only the last entry: older log lines predate cadence
+  // recording, and a single unattributed entry should not silently drop us
+  // back to guessing.
+  const declared = [...actions].reverse().find((a) => a.cadence_s)?.cadence_s;
   if (declared) return declared * 1000;
 
   // Fall back to observation for logs written before cadence was recorded.

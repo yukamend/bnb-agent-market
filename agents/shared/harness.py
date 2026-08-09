@@ -57,7 +57,7 @@ def tick(strategy: Strategy, w3: Web3, net: Network, subject: str,
     seen = time.time()
     emit(Action(agent=strategy.name, outcome=strategy.outcome, subject=subject,
                 kind="trigger", plain=reading.plain, metrics=reading.metrics,
-                note=decision.reason))
+                note=decision.reason, cadence_s=cadence_s))
 
     res = (
         signer.send(decision.tx)
@@ -68,7 +68,7 @@ def tick(strategy: Strategy, w3: Web3, net: Network, subject: str,
     if not res.sent:
         return Action(agent=strategy.name, outcome=strategy.outcome,
                       subject=subject, kind="skip", plain=reading.plain,
-                      metrics=reading.metrics,
+                      metrics=reading.metrics, cadence_s=cadence_s,
                       latency_ms=int((time.time() - seen) * 1000),
                       note=f"would: {decision.plan} [{res.blocked_reason}]")
 
@@ -77,7 +77,7 @@ def tick(strategy: Strategy, w3: Web3, net: Network, subject: str,
                   kind="act", plain=after.plain,
                   metrics={**reading.metrics,
                            **{f"after_{k}": v for k, v in after.metrics.items()}},
-                  tx_hash=res.tx_hash, gas_used=res.gas_used,
+                  tx_hash=res.tx_hash, gas_used=res.gas_used, cadence_s=cadence_s,
                   latency_ms=int((time.time() - seen) * 1000),
                   note=decision.plan)
 
