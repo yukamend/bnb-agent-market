@@ -18,6 +18,9 @@
       ],
       "@bam/adapters": [
         "./packages/adapters/src"
+      ],
+      "@bam/permissions": [
+        "./packages/permissions/src"
       ]
     }
   }
