@@ -1,0 +1,273 @@
+[
+  {
+    "identity": {
+      "id": "healthguard",
+      "chainId": 56,
+      "registry": "0x8004a169fb4a3325136eb29fa0ceb6d2e539a432",
+      "tokenId": "",
+      "owner": "0x0000000000000000000000000000000000000000",
+      "operators": []
+    },
+    "declared": {
+      "name": "HealthGuard",
+      "description": "Watches your loan and repays before it can be liquidated",
+      "skills": [],
+      "protocols": [
+        "Venus"
+      ],
+      "x402Supported": true
+    },
+    "observed": {
+      "contractsTouched": [],
+      "actionCounts": {
+        "heartbeat": 2
+      },
+      "firstSeen": "2026-08-09T06:37:49.056Z"
+    },
+    "classification": {
+      "outcome": "protect",
+      "basis": "manual",
+      "confidence": 1
+    },
+    "explanation": {
+      "oneLiner": "Watches your loan and repays before it can be liquidated",
+      "whatItDoes": []
+    },
+    "permissions": {
+      "protocols": [
+        "Venus"
+      ],
+      "plain": "Repay your Venus loan, up to the limit you set",
+      "allowlist": [],
+      "suggestedCapUsd": 200,
+      "suggestedDurationDays": 30
+    },
+    "pricing": {
+      "model": "per_action",
+      "unitPriceUsd": 0.1,
+      "currency": "USDT"
+    },
+    "readiness": {
+      "live": true,
+      "lastProbeAt": "2026-08-09T06:40:12.468Z",
+      "reliabilityScore": 1
+    },
+    "provenance": {
+      "verified": false,
+      "attestations": [],
+      "selfListed": false
+    },
+    "evidence": [
+      {
+        "plain": "Borrowing $145,293. Liquidated if BTC and ETH fall together 65%.",
+        "detail": "healthy (hf 1.78 >= floor 1.25)",
+        "asOf": "2026-08-09T06:40:12.468Z",
+        "source": "probe"
+      }
+    ]
+  },
+  {
+    "identity": {
+      "id": "rangekeeper",
+      "chainId": 56,
+      "registry": "0x8004a169fb4a3325136eb29fa0ceb6d2e539a432",
+      "tokenId": "",
+      "owner": "0x0000000000000000000000000000000000000000",
+      "operators": []
+    },
+    "declared": {
+      "name": "RangeKeeper",
+      "description": "Moves your liquidity back into range so it keeps earning",
+      "skills": [],
+      "protocols": [
+        "PancakeSwap"
+      ],
+      "x402Supported": true
+    },
+    "observed": {
+      "contractsTouched": [],
+      "actionCounts": {
+        "trigger": 2,
+        "skip": 2
+      },
+      "firstSeen": "2026-08-09T06:37:59.485Z"
+    },
+    "classification": {
+      "outcome": "liquidity",
+      "basis": "manual",
+      "confidence": 1
+    },
+    "explanation": {
+      "oneLiner": "Moves your liquidity back into range so it keeps earning",
+      "whatItDoes": []
+    },
+    "permissions": {
+      "protocols": [
+        "PancakeSwap"
+      ],
+      "plain": "Move your PancakeSwap position, up to the limit you set",
+      "allowlist": [],
+      "suggestedCapUsd": 200,
+      "suggestedDurationDays": 30
+    },
+    "pricing": {
+      "model": "per_action",
+      "unitPriceUsd": 0.15,
+      "currency": "USDT"
+    },
+    "readiness": {
+      "live": true,
+      "lastProbeAt": "2026-08-09T06:40:22.939Z",
+      "reliabilityScore": 1
+    },
+    "provenance": {
+      "verified": false,
+      "attestations": [],
+      "selfListed": false
+    },
+    "evidence": [
+      {
+        "plain": "$1,044,053 out of range — earning nothing until it's moved.",
+        "detail": "would: re-centre 1 position(s) around the current price — PENDING mint-tick check to rule out deliberate limit orders [no execution path yet]",
+        "asOf": "2026-08-09T06:40:22.939Z",
+        "source": "probe"
+      }
+    ]
+  },
+  {
+    "identity": {
+      "id": "gridrunner",
+      "chainId": 56,
+      "registry": "0x8004a169fb4a3325136eb29fa0ceb6d2e539a432",
+      "tokenId": "",
+      "owner": "0x0000000000000000000000000000000000000000",
+      "operators": []
+    },
+    "declared": {
+      "name": "GridRunner",
+      "description": "Buys the dips and sells the rips while you sleep",
+      "skills": [],
+      "protocols": [
+        "PancakeSwap"
+      ],
+      "x402Supported": true
+    },
+    "observed": {
+      "contractsTouched": [],
+      "actionCounts": {
+        "heartbeat": 2
+      },
+      "firstSeen": "2026-08-09T06:38:09.830Z"
+    },
+    "classification": {
+      "outcome": "swings",
+      "basis": "manual",
+      "confidence": 1
+    },
+    "explanation": {
+      "oneLiner": "Buys the dips and sells the rips while you sleep",
+      "whatItDoes": []
+    },
+    "permissions": {
+      "protocols": [
+        "PancakeSwap"
+      ],
+      "plain": "Trade on PancakeSwap, up to the limit you set",
+      "allowlist": [],
+      "suggestedCapUsd": 200,
+      "suggestedDurationDays": 30
+    },
+    "pricing": {
+      "model": "per_action",
+      "unitPriceUsd": 0.05,
+      "currency": "USDT"
+    },
+    "readiness": {
+      "live": true,
+      "lastProbeAt": "2026-08-09T06:40:33.241Z",
+      "reliabilityScore": 1
+    },
+    "provenance": {
+      "verified": false,
+      "attestations": [],
+      "selfListed": false
+    },
+    "evidence": [
+      {
+        "plain": "USDT/WBNB at 0.0017 — inside the grid, waiting for a move.",
+        "detail": "no level crossed since last check",
+        "asOf": "2026-08-09T06:40:33.241Z",
+        "source": "probe"
+      }
+    ]
+  },
+  {
+    "identity": {
+      "id": "yieldrouter",
+      "chainId": 56,
+      "registry": "0x8004a169fb4a3325136eb29fa0ceb6d2e539a432",
+      "tokenId": "",
+      "owner": "0x0000000000000000000000000000000000000000",
+      "operators": []
+    },
+    "declared": {
+      "name": "YieldRouter",
+      "description": "Finds the best rate for idle assets and moves them there",
+      "skills": [],
+      "protocols": [
+        "Venus",
+        "Lista"
+      ],
+      "x402Supported": true
+    },
+    "observed": {
+      "contractsTouched": [],
+      "actionCounts": {
+        "heartbeat": 2
+      },
+      "firstSeen": "2026-08-09T06:38:27.291Z"
+    },
+    "classification": {
+      "outcome": "idle",
+      "basis": "manual",
+      "confidence": 1
+    },
+    "explanation": {
+      "oneLiner": "Finds the best rate for idle assets and moves them there",
+      "whatItDoes": []
+    },
+    "permissions": {
+      "protocols": [
+        "Venus",
+        "Lista"
+      ],
+      "plain": "Supply your idle assets to lending markets, up to the limit you set",
+      "allowlist": [],
+      "suggestedCapUsd": 200,
+      "suggestedDurationDays": 30
+    },
+    "pricing": {
+      "model": "per_action",
+      "unitPriceUsd": 0.1,
+      "currency": "USDT"
+    },
+    "readiness": {
+      "live": true,
+      "lastProbeAt": "2026-08-09T06:40:50.591Z",
+      "reliabilityScore": 1
+    },
+    "provenance": {
+      "verified": false,
+      "attestations": [],
+      "selfListed": false
+    },
+    "evidence": [
+      {
+        "plain": "Nothing idle that a lending market would pay for.",
+        "detail": "nothing idle worth moving",
+        "asOf": "2026-08-09T06:40:50.591Z",
+        "source": "probe"
+      }
+    ]
+  }
+]

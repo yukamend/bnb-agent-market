@@ -18,7 +18,7 @@
  * number links to a transaction" claim exists to prevent.
  */
 
-import { readFileSync, readdirSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
+import { readFileSync, readdirSync, writeFileSync, mkdirSync, existsSync, copyFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import type { AgentProfile, Fact, Outcome } from '@bam/core';
 
@@ -226,6 +226,13 @@ function main() {
 
   mkdirSync(dirname(out), { recursive: true });
   writeFileSync(out, JSON.stringify(profiles, null, 2));
+
+  // The agent-card route reads the manifest at request time, so it has to ship
+  // with the web app rather than live only beside the agents.
+  copyFileSync(
+    join(root, 'agents/manifest.json'),
+    join(root, 'apps/web/data/manifest.json'),
+  );
 
   for (const p of profiles) {
     const acts = p.evidence.filter((f) => f.source === 'onchain').length;

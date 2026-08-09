@@ -18,5 +18,7 @@ agents/*/.studio/
 agents/*/app/agent/wheels/*.whl
 agents/*/data/
 
-# indexer snapshot — regenerate with `pnpm indexer`
-apps/web/data/
+# apps/web/data IS committed on purpose: Vercel builds from git, so the agent
+# cards and the home page snapshot must be in the repo or they 404 in prod.
+# Consequence: the snapshot is only as fresh as the last `pnpm indexer` + push.
+# Proper fix is serving it from storage the fleet can write to; not yet needed.
