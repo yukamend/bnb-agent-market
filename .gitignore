@@ -23,3 +23,9 @@ agents/*/data/
 # Consequence: the snapshot is only as fresh as the last `pnpm indexer` + push.
 # Proper fix is serving it from storage the fleet can write to; not yet needed.
 .vercel
+
+# Keystore password for the four agent wallets. These hold gas dust only —
+# under current scope agents never touch user capital — but they DO own the
+# ERC-8004 identities, so whoever holds the key can rename or re-point an
+# agent. Local only, never committed.
+agents/.wallet-password

@@ -36,6 +36,7 @@ kind = "evm-local"
 signer = "local"
 keystore_dir = "../../.studio/wallets"
 # address = "0x..."   # filled by `bag wallet new`
+address = "0xFB19e30A2B29872CdB513ba77407EE5B4fD3c4C4"
 
 [llm]
 provider = "pieverse-llm"
