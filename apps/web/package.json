@@ -9,10 +9,12 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@altananetwork/sdk": "^0.7.0",
     "@bam/adapters": "workspace:*",
     "@bam/core": "workspace:*",
     "next": "^16.3.0",
     "react": "^19.2.8",
-    "react-dom": "^19.2.8"
+    "react-dom": "^19.2.8",
+    "viem": "^2.55.11"
   }
 }
