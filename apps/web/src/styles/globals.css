@@ -358,3 +358,55 @@ a:hover {
   border-top: 1px solid var(--rule);
 }
 .site-footer p { margin: 0 0 var(--s1); max-width: 78ch; }
+
+/* --- marketplace index (ledger) ------------------------------------------ */
+
+.index-head { padding: var(--s4) 0 var(--s3); }
+.index-lede { margin: var(--s2) 0 0; }
+
+.index-body {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  gap: var(--s4);
+  padding-top: var(--s3);
+}
+
+.filter-group { margin-bottom: var(--s3); }
+.filter-group p { margin: 0 0 var(--s1); }
+.check { display: block; padding: 2px 0; color: var(--t70); }
+.check[aria-pressed='true'] { color: var(--t100); }
+.check:hover { color: var(--accent); }
+.index-nobody { margin: var(--s3) 0 0; }
+.index-count { margin: 0 0 var(--s2); }
+
+/* A ledger: hairline rows, tabular figures, no fill and no zebra striping —
+   the rule does the separating. */
+.ledger {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+.ledger th {
+  text-align: left;
+  font-weight: 400;
+  color: var(--t45);
+  padding: 0 var(--s2) var(--s1) 0;
+  border-bottom: 1px solid var(--rule);
+  white-space: nowrap;
+}
+.ledger td {
+  padding: var(--s2) var(--s2) var(--s2) 0;
+  border-bottom: 1px solid var(--rule);
+  vertical-align: top;
+}
+.ledger tr:hover td { background: rgba(242, 242, 240, 0.03); }
+.ledger td:nth-child(3),
+.ledger td:nth-child(4),
+.ledger td:nth-child(5) { white-space: nowrap; }
+.ledger .spark { font-size: 14px; letter-spacing: 1px; }
+
+@media (max-width: 860px) {
+  .index-body { grid-template-columns: minmax(0, 1fr); }
+  /* Mobile: the table scrolls in its own box rather than the page. */
+  .index-table-wrap { overflow-x: auto; }
+}

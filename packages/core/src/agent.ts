@@ -44,6 +44,10 @@ export interface AgentObserved {
   actionCounts: Record<string, number>;
   firstSeen?: string;
   lastActionAt?: string;
+  /** Actions per day, oldest first, 7 entries. Drives the ledger sparkline. */
+  activity7d?: number[];
+  /** Median latency in ms, where the agent has recorded any. */
+  p50LatencyMs?: number | null;
 }
 
 export type ClassificationBasis = 'behaviour' | 'declared' | 'manual';

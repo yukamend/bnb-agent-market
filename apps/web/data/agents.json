@@ -22,7 +22,17 @@
       "actionCounts": {
         "heartbeat": 99
       },
-      "firstSeen": "2026-08-09T06:37:49.056Z"
+      "firstSeen": "2026-08-09T06:37:49.056Z",
+      "activity7d": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        69,
+        30
+      ],
+      "p50LatencyMs": null
     },
     "classification": {
       "outcome": "protect",
@@ -90,7 +100,17 @@
         "trigger": 99,
         "skip": 99
       },
-      "firstSeen": "2026-08-09T06:37:59.485Z"
+      "firstSeen": "2026-08-09T06:37:59.485Z",
+      "activity7d": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        138,
+        60
+      ],
+      "p50LatencyMs": null
     },
     "classification": {
       "outcome": "liquidity",
@@ -159,7 +179,17 @@
         "trigger": 23,
         "skip": 23
       },
-      "firstSeen": "2026-08-09T06:38:09.830Z"
+      "firstSeen": "2026-08-09T06:38:09.830Z",
+      "activity7d": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        87,
+        35
+      ],
+      "p50LatencyMs": null
     },
     "classification": {
       "outcome": "swings",
@@ -227,7 +257,17 @@
       "actionCounts": {
         "heartbeat": 26
       },
-      "firstSeen": "2026-08-09T06:38:27.291Z"
+      "firstSeen": "2026-08-09T06:38:27.291Z",
+      "activity7d": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        19,
+        7
+      ],
+      "p50LatencyMs": null
     },
     "classification": {
       "outcome": "idle",

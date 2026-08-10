@@ -131,6 +131,23 @@ function buildProfile(
 
   const lastSeen = latest ? latest.ts * 1000 : 0;
 
+  // Daily buckets, oldest first. Real counts — a flat line means a quiet week,
+  // which is information, not a gap to be filled.
+  const DAY = 86_400_000;
+  const today = Math.floor(now / DAY);
+  const activity7d = Array.from({ length: 7 }, (_, i) => {
+    const day = today - (6 - i);
+    return sorted.filter((a) => Math.floor((a.ts * 1000) / DAY) === day).length;
+  });
+
+  const latencies = sorted
+    .map((a) => a.latency_ms)
+    .filter((n): n is number => typeof n === 'number' && n > 0)
+    .sort((x, y) => x - y);
+  const p50LatencyMs = latencies.length
+    ? latencies[Math.floor(latencies.length / 2)]!
+    : null;
+
   // Evidence keeps at most one probe sentence — the newest — so a watching
   // agent still has something honest to show, without a wall of heartbeats.
   const evidence: Fact[] = [
@@ -163,6 +180,8 @@ function buildProfile(
       lastActionAt: acts.at(-1)
         ? new Date(acts.at(-1)!.ts * 1000).toISOString()
         : undefined,
+      activity7d,
+      p50LatencyMs,
     },
     classification: { outcome: manifest.outcome, basis: 'manual', confidence: 1 },
     explanation: { oneLiner: manifest.oneLiner, whatItDoes: [] },

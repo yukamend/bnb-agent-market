@@ -24,6 +24,8 @@ export interface OutcomeDef {
   category: string;
   /** L1 headline, first person, outcome-shaped. */
   label: string;
+  /** Short form for filters and chips, where the headline would wrap. */
+  short: string;
   /** L1 symptom phrasing used on the home page rails. Complaint, not category. */
   symptom: string;
   /** One line on why this costs the user money. */
@@ -36,6 +38,7 @@ export const OUTCOME_DEFS: Record<Outcome, OutcomeDef> = {
   protect: {
     id: 'protect',
     category: 'health-factor-monitoring',
+    short: 'Protect a loan',
     label: "Don't let me get liquidated",
     symptom: "I'm worried about getting liquidated",
     why: 'A sharp price drop can close your loan and take the collateral.',
@@ -44,6 +47,7 @@ export const OUTCOME_DEFS: Record<Outcome, OutcomeDef> = {
   liquidity: {
     id: 'liquidity',
     category: 'rebalancing',
+    short: 'Keep liquidity earning',
     label: 'Keep my liquidity earning',
     symptom: 'My liquidity keeps going out of range',
     why: 'Out of range means your position earns nothing until someone moves it.',
@@ -52,6 +56,7 @@ export const OUTCOME_DEFS: Record<Outcome, OutcomeDef> = {
   idle: {
     id: 'idle',
     category: 'yield-optimisation',
+    short: 'Put idle assets to work',
     label: 'Put my idle assets to work',
     symptom: 'My assets are sitting idle',
     why: 'Assets sitting in your wallet earn nothing while lending markets pay.',
@@ -60,6 +65,7 @@ export const OUTCOME_DEFS: Record<Outcome, OutcomeDef> = {
   swings: {
     id: 'swings',
     category: 'grid-trading',
+    short: 'Trade the swings',
     label: 'Trade the swings while I sleep',
     symptom: "I want to trade the swings but can't watch charts",
     why: 'Price moves round the clock; most of it happens while you are away.',
