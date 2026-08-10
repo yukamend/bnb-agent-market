@@ -182,6 +182,7 @@ function buildProfile(
         : undefined,
       activity7d,
       p50LatencyMs,
+      latestMetrics: (latest?.metrics ?? {}) as Record<string, number | null>,
     },
     classification: { outcome: manifest.outcome, basis: 'manual', confidence: 1 },
     explanation: { oneLiner: manifest.oneLiner, whatItDoes: [] },

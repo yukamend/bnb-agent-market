@@ -32,7 +32,13 @@
         69,
         30
       ],
-      "p50LatencyMs": null
+      "p50LatencyMs": null,
+      "latestMetrics": {
+        "health_factor": 1.78734813473454,
+        "drop_to_liquidation": 0.6556037417433953,
+        "borrow_usd": 145298.0526060853,
+        "collateral_usd": 259698.2033060476
+      }
     },
     "classification": {
       "outcome": "protect",
@@ -110,7 +116,13 @@
         138,
         60
       ],
-      "p50LatencyMs": null
+      "p50LatencyMs": null,
+      "latestMetrics": {
+        "positions": 1,
+        "out_of_range": 1,
+        "idle_usd": 1083912.4411907473,
+        "max_drift": 0.09588160598621942
+      }
     },
     "classification": {
       "outcome": "liquidity",
@@ -189,7 +201,17 @@
         87,
         35
       ],
-      "p50LatencyMs": null
+      "p50LatencyMs": null,
+      "latestMetrics": {
+        "price": 0.0016534690206351016,
+        "cell": 9,
+        "crossed_now": 0,
+        "crossings_total": 23,
+        "ticks_observed": 99,
+        "band_low": 0.0014934887440017587,
+        "band_high": 0.0018253751315577052,
+        "in_band": true
+      }
     },
     "classification": {
       "outcome": "swings",
@@ -267,7 +289,14 @@
         19,
         7
       ],
-      "p50LatencyMs": null
+      "p50LatencyMs": null,
+      "latestMetrics": {
+        "idle_tokens": 0,
+        "opportunities": 0,
+        "idle_usd_known": 0,
+        "best_apy": 0.022978137102910967,
+        "blocks_per_year": 70080000
+      }
     },
     "classification": {
       "outcome": "idle",

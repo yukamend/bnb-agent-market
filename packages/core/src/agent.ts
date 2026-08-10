@@ -48,6 +48,12 @@ export interface AgentObserved {
   activity7d?: number[];
   /** Median latency in ms, where the agent has recorded any. */
   p50LatencyMs?: number | null;
+  /**
+   * Metrics from the most recent observation. Carried so a test run can do
+   * REAL arithmetic on REAL state — the execution is simulated, the numbers
+   * should not also be invented.
+   */
+  latestMetrics?: Record<string, number | null>;
 }
 
 export type ClassificationBasis = 'behaviour' | 'declared' | 'manual';

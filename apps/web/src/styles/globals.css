@@ -410,3 +410,40 @@ a:hover {
   /* Mobile: the table scrolls in its own box rather than the page. */
   .index-table-wrap { overflow-x: auto; }
 }
+
+/* --- test run ------------------------------------------------------------ */
+
+.run-head { padding: var(--s4) 0 var(--s3); }
+.run-lede { margin: var(--s2) 0 0; }
+
+.run-body {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr) 260px;
+  gap: var(--s4);
+  padding-top: var(--s3);
+}
+.run-side p:first-child { margin: 0 0 var(--s2); }
+.run-denied-label, .run-standards-label { margin-top: var(--s4) !important; }
+.run-note { margin-top: var(--s2); }
+.run-cta { display: block; margin-top: var(--s2); }
+
+/* Key/value pairs as a hairline list — same ledger logic, two columns. */
+.kv { margin: 0 0 var(--s2); }
+.kv > div {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--s2);
+  padding: var(--s1) 0;
+  border-bottom: 1px solid var(--rule);
+}
+.kv dt, .kv dd { margin: 0; }
+
+.run-main .ledger td:first-child { width: 2.5em; }
+.run-main .ledger tfoot td { border-bottom: 0; padding-top: var(--s2); }
+code { font-family: var(--mono); font-size: inherit; color: var(--t100); }
+
+@media (max-width: 1100px) {
+  /* Mobile: the log is the whole screen, sides stack under it. */
+  .run-body { grid-template-columns: minmax(0, 1fr); }
+  .run-main { order: -1; }
+}
