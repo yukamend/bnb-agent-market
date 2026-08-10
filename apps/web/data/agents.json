@@ -20,7 +20,7 @@
     "observed": {
       "contractsTouched": [],
       "actionCounts": {
-        "heartbeat": 2
+        "heartbeat": 99
       },
       "firstSeen": "2026-08-09T06:37:49.056Z"
     },
@@ -48,8 +48,8 @@
       "currency": "USDT"
     },
     "readiness": {
-      "live": false,
-      "lastProbeAt": "2026-08-09T06:40:12.468Z",
+      "live": true,
+      "lastProbeAt": "2026-08-10T07:41:49.891Z",
       "reliabilityScore": 1
     },
     "provenance": {
@@ -59,9 +59,9 @@
     },
     "evidence": [
       {
-        "plain": "Borrowing $145,293. Liquidated if BTC and ETH fall together 65%.",
-        "detail": "healthy (hf 1.78 >= floor 1.25)",
-        "asOf": "2026-08-09T06:40:12.468Z",
+        "plain": "Borrowing $145,298. Liquidated if BTC and ETH fall together 66%.",
+        "detail": "healthy (hf 1.79 >= floor 1.25)",
+        "asOf": "2026-08-10T07:41:49.891Z",
         "source": "probe"
       }
     ]
@@ -87,8 +87,8 @@
     "observed": {
       "contractsTouched": [],
       "actionCounts": {
-        "trigger": 2,
-        "skip": 2
+        "trigger": 99,
+        "skip": 99
       },
       "firstSeen": "2026-08-09T06:37:59.485Z"
     },
@@ -116,8 +116,8 @@
       "currency": "USDT"
     },
     "readiness": {
-      "live": false,
-      "lastProbeAt": "2026-08-09T06:40:22.939Z",
+      "live": true,
+      "lastProbeAt": "2026-08-10T07:42:00.206Z",
       "reliabilityScore": 1
     },
     "provenance": {
@@ -127,9 +127,9 @@
     },
     "evidence": [
       {
-        "plain": "$1,044,053 out of range — earning nothing until it's moved.",
+        "plain": "$1,083,912 out of range — earning nothing until it's moved.",
         "detail": "would: re-centre 1 position(s) around the current price — PENDING mint-tick check to rule out deliberate limit orders [no execution path yet]",
-        "asOf": "2026-08-09T06:40:22.939Z",
+        "asOf": "2026-08-10T07:42:00.206Z",
         "source": "probe"
       }
     ]
@@ -155,7 +155,9 @@
     "observed": {
       "contractsTouched": [],
       "actionCounts": {
-        "heartbeat": 2
+        "heartbeat": 76,
+        "trigger": 23,
+        "skip": 23
       },
       "firstSeen": "2026-08-09T06:38:09.830Z"
     },
@@ -183,8 +185,8 @@
       "currency": "USDT"
     },
     "readiness": {
-      "live": false,
-      "lastProbeAt": "2026-08-09T06:40:33.241Z",
+      "live": true,
+      "lastProbeAt": "2026-08-10T07:42:10.481Z",
       "reliabilityScore": 1
     },
     "provenance": {
@@ -196,7 +198,7 @@
       {
         "plain": "USDT/WBNB at 0.0017 — inside the grid, waiting for a move.",
         "detail": "no level crossed since last check",
-        "asOf": "2026-08-09T06:40:33.241Z",
+        "asOf": "2026-08-10T07:42:10.481Z",
         "source": "probe"
       }
     ]
@@ -223,7 +225,7 @@
     "observed": {
       "contractsTouched": [],
       "actionCounts": {
-        "heartbeat": 2
+        "heartbeat": 26
       },
       "firstSeen": "2026-08-09T06:38:27.291Z"
     },
@@ -253,7 +255,7 @@
     },
     "readiness": {
       "live": true,
-      "lastProbeAt": "2026-08-09T06:40:50.591Z",
+      "lastProbeAt": "2026-08-10T06:55:35.660Z",
       "reliabilityScore": 1
     },
     "provenance": {
@@ -265,7 +267,7 @@
       {
         "plain": "Nothing idle that a lending market would pay for.",
         "detail": "nothing idle worth moving",
-        "asOf": "2026-08-09T06:40:50.591Z",
+        "asOf": "2026-08-10T06:55:35.660Z",
         "source": "probe"
       }
     ]

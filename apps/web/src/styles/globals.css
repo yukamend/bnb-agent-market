@@ -1,156 +1,360 @@
 /*
- * Minimal styling. Branding is deliberately not a priority yet — this exists to
- * make the structure legible and to hold the accessibility guarantees:
- *   - never encode meaning in colour alone
- *   - visible focus everywhere
- *   - no horizontal scroll at 200% zoom
- *   - all motion off under prefers-reduced-motion
+ * Agent Market — terminal system.
+ *
+ * Implements the spec from slide 10 of the design deck. The rules are
+ * deliberately restrictive; most of the value is in what they forbid:
+ *
+ *   Two families. One rule weight. One accent, twice per screen maximum.
+ *   No fill, no radius, no shadow, no second grey. Dark only, no second theme.
+ *   Body never below 12px.
+ *
+ * The accessibility guarantees we already held survive intact, and the deck
+ * strengthens one: hover and selection carry a caret as well as an inversion,
+ * so state is never colour alone — which is the same rule we applied to agent
+ * status, arrived at from the other direction.
  */
 
+@import url('https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap');
+
 :root {
-  --bg: #ffffff;
-  --fg: #14161a;
-  --muted: #5b6470;
-  --line: #e2e6eb;
-  --card: #f7f8fa;
-  --accent: #0b6b3a;
-  --warn: #8a5a00;
-  --radius: 10px;
-  --gap: 1rem;
+  --bg: #0a0a0a;
+
+  /* Three text tones. There is no fourth, and no second grey. */
+  --t100: #f2f2f0;
+  --t70: rgba(242, 242, 240, 0.7);
+  --t45: rgba(242, 242, 240, 0.45);
+
+  /* One rule weight, one colour. */
+  --rule: rgba(242, 242, 240, 0.15);
+
+  /* Budget: twice per screen. If the screen reads without it, remove it. */
+  --accent: #f0b90b;
+
+  --mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --display: 'Inter Tight', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+
+  /* Vertical rhythm. Spacing comes from this scale or not at all. */
+  --s1: 6px;
+  --s2: 12px;
+  --s3: 22px;
+  --s4: 34px;
+
+  /* Frame inset — 2.5% of the page. */
+  --inset-y: 24px;
+  --inset-x: 36px;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #0d0f12;
-    --fg: #eef1f5;
-    --muted: #98a2b0;
-    --line: #242a32;
-    --card: #161a1f;
-    --accent: #4ade80;
-    --warn: #e0b341;
-  }
+* {
+  box-sizing: border-box;
 }
 
-* { box-sizing: border-box; }
-
+html,
 body {
   margin: 0;
   background: var(--bg);
-  color: var(--fg);
-  font: 16px/1.55 -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
-  overflow-x: hidden;
+  color: var(--t100);
 }
 
-main { max-width: 68rem; margin: 0 auto; padding: 0 1rem 4rem; }
+body {
+  font-family: var(--mono);
+  font-size: 12px;
+  line-height: 1.5;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
 
-h1 { font-size: clamp(1.6rem, 4vw, 2.4rem); line-height: 1.2; margin: 0 0 .5rem; }
-h2 { font-size: clamp(1.1rem, 2.4vw, 1.4rem); margin: 2.5rem 0 .75rem; }
-h3 { font-size: 1rem; margin: 0 0 .25rem; }
-p { margin: 0 0 .5rem; }
-a { color: inherit; }
+/* --- type ---------------------------------------------------------------- */
+
+.display {
+  font-family: var(--display);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1.02;
+  margin: 0;
+}
+.d128 { font-size: clamp(44px, 8vw, 128px); }
+.d56  { font-size: clamp(32px, 4.5vw, 56px); }
+.d48  { font-size: clamp(28px, 3.6vw, 48px); }
+
+.m14 { font-size: 14px; }
+.m12 { font-size: 12px; }
+.m11 { font-size: 11px; color: var(--t70); }
+
+/* Margin labels only — never body copy. */
+.m10 {
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--t45);
+}
+
+.t70 { color: var(--t70); }
+.t45 { color: var(--t45); }
+.accent { color: var(--accent); }
+
+/*
+ * Numbers are tabular, always, and are the largest thing in any block that
+ * has one. Proportional digits make a column of figures unreadable and make
+ * a changing value jitter in place.
+ */
+.num {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum' 1;
+}
+.stat {
+  font-family: var(--display);
+  font-weight: 500;
+  font-size: 34px;
+  letter-spacing: -0.025em;
+  font-variant-numeric: tabular-nums;
+}
+.stat-unit {
+  font-size: 14px;
+  color: var(--t45);
+  margin-left: 2px;
+}
+
+/* --- rules and frame ----------------------------------------------------- */
+
+.rule { border-top: 1px solid var(--rule); }
+.rule-l { border-left: 1px solid var(--rule); }
+
+.frame {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: var(--inset-y) var(--inset-x);
+}
+
+/* Margin label sitting on a rule, as on every deck screen. */
+.marginal {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2) var(--s3);
+  justify-content: space-between;
+  padding-bottom: var(--s1);
+  border-bottom: 1px solid var(--rule);
+}
+
+/* --- links and interaction ----------------------------------------------- */
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+a:hover {
+  color: var(--accent);
+}
+
+/*
+ * Hover and selection carry a caret as well as the inversion, so they survive
+ * without colour — for colour-blind users, and in the grayscale print a judge
+ * might be looking at.
+ */
+.row-link {
+  display: block;
+  position: relative;
+  padding-left: 14px;
+}
+.row-link::before {
+  content: '▸';
+  position: absolute;
+  left: 0;
+  opacity: 0;
+  color: var(--accent);
+}
+.row-link:hover::before,
+.row-link:focus-visible::before,
+.row-link[aria-current='true']::before {
+  opacity: 1;
+}
+
+:focus-visible {
+  outline: 1px solid var(--accent);
+  outline-offset: 3px;
+}
 
 .sr-only {
-  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
-  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
 }
 
 .skip {
-  position: absolute; left: -999px; top: 0; background: var(--fg);
-  color: var(--bg); padding: .6rem 1rem; z-index: 10;
+  position: absolute;
+  left: -999px;
+  top: 0;
+  background: var(--t100);
+  color: var(--bg);
+  padding: var(--s1) var(--s2);
+  z-index: 10;
 }
-.skip:focus { left: 0; }
-
-:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
-
-/* --- chrome --- */
-.site-header {
-  display: flex; flex-wrap: wrap; gap: 1rem; align-items: baseline;
-  justify-content: space-between;
-  max-width: 68rem; margin: 0 auto; padding: 1rem;
-}
-.brand { font-weight: 650; text-decoration: none; }
-.site-header nav { display: flex; flex-wrap: wrap; gap: 1.25rem; font-size: .9rem; }
-.site-footer {
-  max-width: 68rem; margin: 0 auto; padding: 2rem 1rem;
-  border-top: 1px solid var(--line); color: var(--muted); font-size: .85rem;
+.skip:focus {
+  left: 0;
 }
 
-/* --- B hero --- */
-.hero { padding: 2rem 0 .5rem; }
-.section-h { font-size: .8rem; text-transform: uppercase; letter-spacing: .06em;
-  color: var(--muted); font-weight: 600; margin: 2.5rem 0 .75rem; }
-.lede { color: var(--muted); font-size: 1.05rem; margin: 0; }
+/* --- controls ------------------------------------------------------------ */
 
-/* --- C strip --- */
-.strip {
-  list-style: none; margin: 0; padding: 0;
-  display: grid; gap: var(--gap);
-  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
-}
-.card {
-  display: flex; flex-direction: column; gap: .35rem;
-  background: var(--card); border: 1px solid var(--line);
-  border-radius: var(--radius); padding: 1rem;
-}
-.card-outcome {
-  font-size: .75rem; text-transform: uppercase; letter-spacing: .04em;
-  color: var(--muted); margin: 0;
-  /* Reserve exactly two lines. The longest label wraps and would otherwise
-     push that one card's content out of line with the other three — which
-     reads as a glitch on a row whose whole job is looking symmetrical.
-     min-height must be derived from line-height or it under-reserves. */
-  line-height: 1.3;
-  min-height: 2.6em;
-}
-.card-name { font-size: 1.05rem; }
-.card-did { font-size: .9rem; margin: 0; }
-.card-when { color: var(--muted); white-space: nowrap; }
-.card-quiet { color: var(--muted); font-style: italic; }
-/* Exception state only — meaning carried by the word, not the colour. */
-.card-warn { color: var(--warn); font-size: .85rem; margin: 0; }
-.card-price {
-  color: var(--muted); font-size: .85rem; margin: auto 0 0; padding-top: .5rem;
-}
-.card-none { color: var(--muted); font-size: .9rem; }
-
+/* No fill, no radius. A button is a hairline box. */
 .btn {
-  display: inline-block; text-align: center; text-decoration: none;
-  border: 1px solid var(--line); border-radius: 8px;
-  padding: .55rem .9rem; font-size: .9rem; margin-top: .5rem;
-  background: var(--bg);
+  display: inline-block;
+  font: inherit;
+  font-size: 12px;
+  color: var(--t100);
+  background: transparent;
+  border: 1px solid var(--rule);
+  padding: var(--s2) var(--s3);
+  cursor: pointer;
+  text-align: center;
 }
-.btn-primary { background: var(--fg); color: var(--bg); border-color: var(--fg); }
-
-/* --- D actions --- */
-.actions { margin-top: 2.5rem; }
-.scan-form { display: flex; flex-wrap: wrap; gap: .5rem; margin: .75rem 0 .5rem; }
-.scan-form input {
-  flex: 1 1 18rem; min-width: 0;
-  padding: .6rem .75rem; font-size: 1rem;
-  border: 1px solid var(--line); border-radius: 8px;
-  background: var(--bg); color: var(--fg);
+.btn:hover {
+  border-color: var(--t100);
+  color: var(--t100);
 }
-.scan-form .btn { margin-top: 0; }
-.actions-alt { color: var(--muted); font-size: .9rem; }
-
-/* --- G how --- */
-.steps {
-  display: grid; gap: var(--gap); padding-left: 1.1rem;
-  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+.btn-primary {
+  border-color: var(--accent);
+  color: var(--accent);
 }
-.steps p { color: var(--muted); font-size: .9rem; }
+.btn-primary:hover {
+  background: var(--accent);
+  color: var(--bg);
+}
 
+/* Fields are a bottom hairline and nothing else. */
+.field {
+  font: inherit;
+  font-size: 14px;
+  color: var(--t100);
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--rule);
+  padding: var(--s1) 0;
+  width: 100%;
+}
+.field:focus {
+  outline: 0;
+  border-bottom-color: var(--accent);
+}
+.field::placeholder {
+  color: var(--t45);
+}
+
+/* --- character-set primitives (used instead of images) ------------------- */
+
+.plate,
+.spark,
+.tree,
+.meter {
+  font-family: var(--mono);
+  white-space: pre;
+  line-height: 1.15;
+  font-variant-ligatures: none;
+}
+.tree {
+  line-height: 1.6;
+  white-space: pre-wrap;
+}
+
+/* --- states -------------------------------------------------------------- */
+
+.state-loading::after {
+  content: '▓▓▓▒▒░░';
+  color: var(--t45);
+  animation: sweep 1.2s linear infinite;
+}
+.state-error::before,
+.state-denied::before {
+  content: '▲ ';
+  color: var(--accent);
+}
+.state-empty {
+  color: var(--t45);
+}
+
+@keyframes sweep {
+  0% { opacity: 0.35; }
+  50% { opacity: 1; }
+  100% { opacity: 0.35; }
+}
+@keyframes caret {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+.cursor {
+  animation: caret 1.1s steps(1) infinite;
+  color: var(--accent);
+}
+
+/* Motion is linear or stepped — nothing eases with bounce — and all of it
+   stops on request. */
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: .01ms !important; animation-iteration-count: 1 !important;
-    transition-duration: .01ms !important; scroll-behavior: auto !important;
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }
 
-/* Marks a fact as an observation rather than work the agent did. */
-.card-tag {
-  display: inline-block; font-size: .65rem; text-transform: uppercase;
-  letter-spacing: .05em; color: var(--muted);
-  border: 1px solid var(--line); border-radius: 4px;
-  padding: 0 .3rem; margin-right: .4rem; vertical-align: 1px;
+/* --- agent detail -------------------------------------------------------- */
+
+.agent-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--s4);
+  align-items: start;
+  padding: var(--s4) 0;
 }
+.agent-lede { margin: var(--s3) 0 var(--s2); max-width: 46ch; }
+.agent-promise { margin: 0; max-width: 52ch; }
+.plate { font-size: 9px; line-height: 1.05; margin: 0; }
+
+.agent-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: var(--s3);
+  padding: var(--s3) 0;
+}
+.agent-stats p { margin: 0 0 var(--s1); }
+
+.agent-touch {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: var(--s4);
+  padding: var(--s3) 0 var(--s4);
+}
+.agent-touch > div > p:first-child { margin: 0 0 var(--s2); }
+.agent-cta { display: block; margin: var(--s3) 0 var(--s1); }
+
+@media (max-width: 860px) {
+  .agent-hero, .agent-touch { grid-template-columns: minmax(0, 1fr); }
+  /* Mobile: plate above spec, per the deck's note. */
+  .agent-hero pre { order: -1; }
+}
+
+/* --- chrome -------------------------------------------------------------- */
+
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2) var(--s3);
+  justify-content: space-between;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: var(--inset-y) var(--inset-x) 0;
+}
+.site-header nav { display: flex; gap: var(--s3); }
+.site-footer {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: var(--s4) var(--inset-x);
+  border-top: 1px solid var(--rule);
+}
+.site-footer p { margin: 0 0 var(--s1); max-width: 78ch; }

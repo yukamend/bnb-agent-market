@@ -54,6 +54,9 @@ importers:
       '@bam/core':
         specifier: workspace:*
         version: link:../../packages/core
+      '@bam/permissions':
+        specifier: workspace:*
+        version: link:../../packages/permissions
       next:
         specifier: ^16.3.0
         version: 16.3.0(@types/node@26.1.2)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)

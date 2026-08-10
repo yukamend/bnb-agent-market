@@ -59,6 +59,8 @@ export interface PermissionCopy {
   plain: string;
   /** L1 — anchors the cap against something real. Null if unknown. */
   anchor: string | null;
+  /** L2 — what it looks at. No permission needed, shown for completeness. */
+  reads: string[];
   /** L2 — what it can do, plain verbs. */
   can: string[];
   /**

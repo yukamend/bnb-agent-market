@@ -15,33 +15,33 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           Skip to content
         </a>
 
-        {/* No Connect Wallet button. Connect appears only at hire — a header
-            connect sets the wrong expectation for retail and walls off judges
-            who won't connect anything. */}
-        <header className="site-header">
-          <a className="brand" href="/">
-            Agent Market
-          </a>
-          {/* "Browse" pointed at the rails section, which no longer exists —
-              and with one agent row on the page there is nothing to browse to. */}
+        {/*
+          No Connect Wallet button. Connect appears only at hire — a header
+          connect sets the wrong expectation for retail and walls off judges
+          who won't connect anything.
+        */}
+        <header className="site-header m10">
+          <a href="/">● Agent market</a>
           <nav aria-label="Main">
-            <a href="/#how-h">How it works</a>
+            <a href="/#how">How it works</a>
             <a href="/list">List your agent</a>
           </nav>
         </header>
 
         <main id="main">{children}</main>
 
-        {/* The featuring rule lives here rather than under the agent row.
-            It answers an objection nobody has raised yet, so it shouldn't
-            occupy space in the main flow — but it should be findable. */}
-        <footer className="site-footer">
+        {/*
+          The ranking rule lives here rather than beside the agents. It answers
+          an objection nobody has raised yet, so it shouldn't take space in the
+          main flow — but it should be findable.
+        */}
+        <footer className="site-footer m12">
           <p>
             Agents are ranked automatically by how recently they&rsquo;ve
             worked, how reliably they execute, and what they cost. Nobody pays
             to be listed.
           </p>
-          <p>
+          <p className="t45">
             Registered on BNB Chain under the open ERC-8004 standard. Every
             number here links to a transaction. <a href="/list">List an agent</a>
           </p>

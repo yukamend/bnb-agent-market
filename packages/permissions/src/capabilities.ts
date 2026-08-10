@@ -93,6 +93,34 @@ const DANGEROUS: Record<ProtocolId, string[]> = {
   lista: ['unstake your BNB', 'move your tokens to another address'],
 };
 
+/**
+ * What each capability READS. Reads need no permission — they cost nothing and
+ * change nothing — but the agent page shows them anyway, because "what it can
+ * touch" is a lie by omission if it only lists writes. A user deciding whether
+ * to trust something wants to know what it looks at, not just what it moves.
+ */
+const READS: Record<string, string[]> = {
+  'venus:repay': [
+    'Venus comptroller · your account liquidity',
+    'Venus vToken · your borrow balance',
+    'Venus price oracle · collateral prices',
+  ],
+  'venus:supply': [
+    'Venus vToken · current supply rate',
+    'Your wallet · idle token balances',
+  ],
+  'pancakeswap-v3:rebalance': [
+    'PancakeSwap position manager · your position ticks',
+    'PancakeSwap pool · current price',
+  ],
+};
+
+export function resolveReads(capabilities: Capability[]): string[] {
+  return [
+    ...new Set(capabilities.flatMap((c) => READS[`${c.protocol}:${c.action}`] ?? [])),
+  ];
+}
+
 export function resolveCalls(capabilities: Capability[]): AllowedCall[] {
   const out: AllowedCall[] = [];
   for (const c of capabilities) {

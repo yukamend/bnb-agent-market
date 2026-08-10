@@ -10,13 +10,14 @@
 import type { Fact } from '@bam/core';
 
 export function RelativeTime({ iso }: { iso: string }) {
-  const ms = Date.now() - Date.parse(iso);
-  const mins = Math.floor(ms / 60_000);
+  const mins = Math.floor((Date.now() - Date.parse(iso)) / 60_000);
+  const plural = (n: number, unit: string) =>
+    `${n} ${unit}${n === 1 ? '' : 's'} ago`;
   const label =
     mins < 1 ? 'just now'
-    : mins < 60 ? `${mins} min ago`
-    : mins < 60 * 24 ? `${Math.floor(mins / 60)} hr ago`
-    : `${Math.floor(mins / (60 * 24))} days ago`;
+    : mins < 60 ? plural(mins, 'min')
+    : mins < 60 * 24 ? plural(Math.floor(mins / 60), 'hour')
+    : plural(Math.floor(mins / (60 * 24)), 'day');
   return <time dateTime={iso}>{label}</time>;
 }
 

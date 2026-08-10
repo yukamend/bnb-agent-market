@@ -12,6 +12,7 @@
     "@altananetwork/sdk": "^0.7.0",
     "@bam/adapters": "workspace:*",
     "@bam/core": "workspace:*",
+    "@bam/permissions": "workspace:*",
     "next": "^16.3.0",
     "react": "^19.2.8",
     "react-dom": "^19.2.8",

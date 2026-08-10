@@ -6,7 +6,7 @@
  * are living with are visibly the same object.
  */
 
-import { protocolNames, resolveCalls, resolveCannot } from './capabilities';
+import { protocolNames, resolveCalls, resolveCannot, resolveReads } from './capabilities';
 import type { PermissionCopy, PermissionRequest } from './types';
 
 const DAY_S = 24 * 60 * 60;
@@ -74,6 +74,7 @@ export function describe(
   return {
     plain,
     anchor,
+    reads: resolveReads(request.capabilities),
     can: calls
       .filter((c) => !c.signature.startsWith('approve('))
       .map((c) => `${c.label} on ${c.protocolName}`),
