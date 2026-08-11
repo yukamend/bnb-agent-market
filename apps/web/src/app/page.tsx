@@ -17,7 +17,7 @@
  */
 
 import { OUTCOMES, outcomeDef, type AgentProfile, type Outcome } from '@bam/core';
-import { getAgents } from '../lib/agents';
+import { getSnapshot } from '../lib/agents';
 import { sparkline } from '../lib/plate';
 import { RelativeTime } from '../components/primitives';
 
@@ -49,7 +49,7 @@ export default async function Index({
   searchParams: Promise<Search>;
 }) {
   const search = await searchParams;
-  const all = await getAgents();
+  const { agents: all, source, asOf } = await getSnapshot();
 
   const outcomeFilter = selected(search, 'outcome');
   const toolFilter = selected(search, 'tool');
@@ -73,6 +73,21 @@ export default async function Index({
           ● Registry {REGISTRY_SHORT} · chain 56 ·{' '}
           <span className="num">{all.length}</span> listed ·{' '}
           <span className="num">{responding}</span> responding
+        </span>
+        {/*
+          Which data path served this page, and how old it is. The spec asks
+          every screen to carry an "as of" stamp; this also makes a silent
+          fallback impossible to miss — we shipped a 33-hour-old page once and
+          only noticed by checking by hand.
+        */}
+        <span className={source === 'live' ? undefined : 'state-error'}>
+          ● {source === 'live' ? 'Live' : source === 'committed' ? 'Snapshot' : 'Mock data'}
+          {asOf && (
+            <>
+              {' '}
+              <RelativeTime iso={asOf} />
+            </>
+          )}
         </span>
       </div>
 
