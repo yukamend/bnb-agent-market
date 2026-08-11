@@ -1,0 +1,6 @@
+node_modules
+agents/.venv
+agents/data
+agents/*/.studio
+.next
+apps/web/.next
