@@ -10,9 +10,9 @@
     "test": "tsx --test src/*.test.ts"
   },
   "dependencies": {
-    "@bam/core": "workspace:*",
     "@altananetwork/sdk": "^0.7.0",
-    "viem": "^2.21.0"
+    "@bam/core": "workspace:*",
+    "viem": "^2.55.11"
   },
   "devDependencies": {
     "tsx": "^4.0.0"

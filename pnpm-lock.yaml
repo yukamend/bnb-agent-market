@@ -83,7 +83,7 @@ importers:
         specifier: workspace:*
         version: link:../core
       viem:
-        specifier: ^2.21.0
+        specifier: ^2.55.11
         version: 2.55.11(typescript@7.0.2)(zod@4.4.3)
     devDependencies:
       tsx:
