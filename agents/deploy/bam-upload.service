@@ -1,0 +1,12 @@
+# /etc/systemd/system/bam-upload.service
+[Unit]
+Description=Upload fleet log tail so the site reads live data
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=bam
+WorkingDirectory=/opt/bam/agents
+EnvironmentFile=/etc/bam/fleet.env
+Environment=AGENT_LOG_DIR=/var/lib/bam/data
+ExecStart=/opt/bam/agents/.venv/bin/python upload.py

@@ -49,7 +49,7 @@ export default async function Index({
   searchParams: Promise<Search>;
 }) {
   const search = await searchParams;
-  const all = getAgents();
+  const all = await getAgents();
 
   const outcomeFilter = selected(search, 'outcome');
   const toolFilter = selected(search, 'tool');

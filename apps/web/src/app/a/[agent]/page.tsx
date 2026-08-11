@@ -38,7 +38,7 @@ export default async function AgentPage({
   params: Promise<{ agent: string }>;
 }) {
   const { agent: id } = await params;
-  const agent = getAgents().find((a) => a.identity.id === id);
+  const agent = (await getAgents()).find((a) => a.identity.id === id);
   if (!agent) notFound();
 
   const outcome = agent.classification.outcome;

@@ -45,7 +45,7 @@ export default async function HirePage({
 }) {
   const { agent: id } = await params;
   const search = await searchParams;
-  const agent = getAgents().find((a) => a.identity.id === id);
+  const agent = (await getAgents()).find((a) => a.identity.id === id);
   if (!agent) notFound();
 
   const request: PermissionRequest = clampRequest({

@@ -28,9 +28,9 @@
         0,
         0,
         0,
-        0,
         69,
-        30
+        30,
+        0
       ],
       "p50LatencyMs": null,
       "latestMetrics": {
@@ -53,7 +53,7 @@
       "protocols": [
         "Venus"
       ],
-      "plain": "Repay your Venus loan, up to the limit you set",
+      "plain": "",
       "allowlist": [],
       "suggestedCapUsd": 200,
       "suggestedDurationDays": 30
@@ -64,7 +64,7 @@
       "currency": "USDT"
     },
     "readiness": {
-      "live": true,
+      "live": false,
       "lastProbeAt": "2026-08-10T07:41:49.891Z",
       "reliabilityScore": 1
     },
@@ -112,9 +112,9 @@
         0,
         0,
         0,
-        0,
         138,
-        60
+        60,
+        0
       ],
       "p50LatencyMs": null,
       "latestMetrics": {
@@ -137,7 +137,7 @@
       "protocols": [
         "PancakeSwap"
       ],
-      "plain": "Move your PancakeSwap position, up to the limit you set",
+      "plain": "",
       "allowlist": [],
       "suggestedCapUsd": 200,
       "suggestedDurationDays": 30
@@ -148,7 +148,7 @@
       "currency": "USDT"
     },
     "readiness": {
-      "live": true,
+      "live": false,
       "lastProbeAt": "2026-08-10T07:42:00.206Z",
       "reliabilityScore": 1
     },
@@ -197,9 +197,9 @@
         0,
         0,
         0,
-        0,
         87,
-        35
+        35,
+        0
       ],
       "p50LatencyMs": null,
       "latestMetrics": {
@@ -226,7 +226,7 @@
       "protocols": [
         "PancakeSwap"
       ],
-      "plain": "Trade on PancakeSwap, up to the limit you set",
+      "plain": "",
       "allowlist": [],
       "suggestedCapUsd": 200,
       "suggestedDurationDays": 30
@@ -237,7 +237,7 @@
       "currency": "USDT"
     },
     "readiness": {
-      "live": true,
+      "live": false,
       "lastProbeAt": "2026-08-10T07:42:10.481Z",
       "reliabilityScore": 1
     },
@@ -285,9 +285,9 @@
         0,
         0,
         0,
-        0,
         19,
-        7
+        7,
+        0
       ],
       "p50LatencyMs": null,
       "latestMetrics": {
@@ -312,7 +312,7 @@
         "Venus",
         "Lista"
       ],
-      "plain": "Supply your idle assets to lending markets, up to the limit you set",
+      "plain": "",
       "allowlist": [],
       "suggestedCapUsd": 200,
       "suggestedDurationDays": 30
@@ -323,7 +323,7 @@
       "currency": "USDT"
     },
     "readiness": {
-      "live": true,
+      "live": false,
       "lastProbeAt": "2026-08-10T06:55:35.660Z",
       "reliabilityScore": 1
     },

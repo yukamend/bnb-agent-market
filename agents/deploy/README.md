@@ -30,3 +30,28 @@ needs.
 `$AGENT_LOG_DIR/<agent>.jsonl`, one Action per tick. Heartbeats prove liveness
 (the featured strip's "last seen" tier). Triggers and acts become evidence —
 but only for positions the agent was actually hired to manage.
+
+## Keeping the site's data live
+
+The fleet uploads a tail of its logs; the site fetches them and builds profiles
+at request time with a 60s cache. Without this the deployed snapshot is only as
+fresh as the last `pnpm indexer` plus a push — we shipped a page reading
+"Probe 1 day ago" about an agent that had checked in 15 minutes earlier.
+
+On the box, add the blob token and a timer:
+
+```bash
+# token from Vercel → Storage → Blob → .env.local
+echo "BLOB_READ_WRITE_TOKEN=vercel_blob_rw_..." >> /etc/bam/fleet.env
+
+# every 10 minutes
+systemctl edit --force --full bam-upload.timer
+```
+
+The uploader ships a TAIL (2000 lines), not the whole log: the site only needs
+enough for liveness and the 7-day sparkline, and the full file grows ~141 KB/day.
+
+On Vercel, set `SNAPSHOT_URL` to the blob prefix (e.g.
+`https://<store>.public.blob.vercel-storage.com/fleet`). If it is unset or the
+fetch fails, the site falls back to the committed file and says so in the
+server log — never silently.
