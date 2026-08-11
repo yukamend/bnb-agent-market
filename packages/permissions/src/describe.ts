@@ -62,7 +62,7 @@ export function describe(
 
   const anchor =
     ctx.positionUsd && ctx.positionUsd > 0
-      ? `${money(request.capUsd)} is about ` +
+      ? `${money(request.capUsd)} is ` +
         `${pct(request.capUsd / ctx.positionUsd)} of your ` +
         `${money(ctx.positionUsd)} position.`
       : null;
@@ -93,11 +93,16 @@ function joinList(items: string[]): string {
   return `${items.slice(0, -1).join(', ')} and ${items.at(-1)}`;
 }
 
+/**
+ * Returns the whole phrase, not just a number. An earlier version prefixed
+ * "about" in the template, which produced "is about less than 1% of" — the
+ * hedge and the bound fighting each other.
+ */
 function pct(fraction: number): string {
   const p = fraction * 100;
   if (p < 0.5) return 'less than 1%';
-  if (p > 100) return 'more than your whole';
-  return `${Math.round(p)}%`;
+  if (p > 100) return 'larger than';
+  return `about ${Math.round(p)}%`;
 }
 
 /**

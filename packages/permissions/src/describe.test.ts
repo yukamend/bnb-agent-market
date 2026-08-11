@@ -51,7 +51,9 @@ test('anchor is null rather than invented when position is unknown', () => {
 
 test('tiny cap relative to position does not round to 0%', () => {
   const c = describe({ ...req, capUsd: 10 }, { positionUsd: 100_000 });
-  assert.ok(c.anchor?.includes('less than 1%'), c.anchor ?? 'null');
+  assert.equal(c.anchor, '$10 is less than 1% of your $100,000 position.');
+  // "is about less than 1%" — the hedge and the bound fighting each other.
+  assert.ok(!c.anchor?.includes('about less than'));
 });
 
 test('cannot list names the dangerous things we did not grant', () => {

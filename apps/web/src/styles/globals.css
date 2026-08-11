@@ -447,3 +447,50 @@ code { font-family: var(--mono); font-size: inherit; color: var(--t100); }
   .run-body { grid-template-columns: minmax(0, 1fr); }
   .run-main { order: -1; }
 }
+
+/* --- hire ---------------------------------------------------------------- */
+
+.hire-head { padding: var(--s4) 0 var(--s3); }
+.hire-sentence { margin: var(--s3) 0 var(--s1); max-width: 60ch; }
+
+.hire-body {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr) 260px;
+  gap: var(--s4);
+  padding-top: var(--s3);
+}
+.hire-side p:first-child, .hire-main > p:first-child { margin: 0 0 var(--s2); }
+.hire-adjust-label { margin: var(--s3) 0 var(--s1); }
+.hire-cannot-label, .hire-cost-label { margin: var(--s4) 0 var(--s2) !important; }
+.hire-limits, .hire-stop { margin-top: var(--s3); }
+.hire-submit { display: block; width: 100%; margin-top: var(--s2); }
+.hire-blocked { margin-top: var(--s2); }
+.hire-confirm { margin-top: var(--s2); }
+
+/* Chips are hairline boxes; the current one inverts AND carries a caret, so
+   the selection survives without colour. */
+.chooser { display: flex; flex-wrap: wrap; gap: var(--s1); }
+.chip {
+  border: 1px solid var(--rule);
+  padding: 4px 10px;
+  color: var(--t70);
+}
+.chip:hover { border-color: var(--t100); }
+.chip[aria-current='true'] {
+  border-color: var(--t100);
+  background: var(--t100);
+  color: var(--bg);
+}
+.chip[aria-current='true']::before { content: '▸ '; }
+
+.plain-list { list-style: none; margin: 0; padding: 0; }
+.plain-list li { padding: var(--s1) 0; border-bottom: 1px solid var(--rule); }
+
+.disclose { margin-top: var(--s4); border-top: 1px solid var(--rule); padding-top: var(--s2); }
+.disclose summary { cursor: pointer; }
+.disclose summary::marker { color: var(--t45); }
+.disclose-table { margin: var(--s2) 0; }
+
+@media (max-width: 1100px) {
+  .hire-body { grid-template-columns: minmax(0, 1fr); }
+}
