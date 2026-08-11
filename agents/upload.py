@@ -41,6 +41,11 @@ def upload(name: str, body: bytes, token: str) -> str:
         headers={
             "authorization": f"Bearer {token}",
             "x-api-version": "7",
+            # Explicit, not inherited: the site fetches these with a plain
+            # unauthenticated request, so they must be publicly readable.
+            # Contents are heartbeats about public addresses — the same data
+            # the site already renders.
+            "x-access": "public",
             "x-content-type": "application/x-ndjson",
             # Stable path, so the site's SNAPSHOT_URL never changes.
             "x-add-random-suffix": "0",
