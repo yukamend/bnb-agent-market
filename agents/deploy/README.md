@@ -55,3 +55,18 @@ On Vercel, set `SNAPSHOT_URL` to the blob prefix (e.g.
 `https://<store>.public.blob.vercel-storage.com/fleet`). If it is unset or the
 fetch fails, the site falls back to the committed file and says so in the
 server log — never silently.
+
+## Commit identity
+
+Vercel rejects deployments whose commit author email is not linked to the
+GitHub account. This repo has no committed git identity, so a commit made
+without explicit author flags picks up the machine default
+(`user@Hostname.local`) and its deploy is blocked — which looks exactly like
+the Git integration being broken.
+
+Set it once per clone:
+
+```bash
+git config user.email "yukamend01@gmail.com"
+git config user.name "yukamend"
+```
